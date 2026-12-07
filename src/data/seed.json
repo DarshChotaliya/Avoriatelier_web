@@ -1,0 +1,1355 @@
+{
+ "settings": {
+  "brandName": "Avori",
+  "tagline": "Crafted to Endure",
+  "house": "A Shivora International house",
+  "email": "hello@avoriatelier.com",
+  "phone": "",
+  "address": "",
+  "hours": "",
+  "instagram": "",
+  "announcement": "",
+  "previewNote": "Design preview: photographs, prices and details are placeholders"
+ },
+ "home": {
+  "hero": [
+   {
+    "eyebrow": "Ondine",
+    "title": "A line of light",
+    "subtitle": "An unbroken run of diamonds, made to move with you",
+    "collection": "ondine",
+    "layout": "right",
+    "image": {
+     "url": "/img/hand-bracelet.jpg",
+     "alt": "Hand wearing two diamond line bracelets",
+     "width": 1400,
+     "height": 1400
+    },
+    "focus": "50% 71%",
+    "focusMobile": "34% 100%",
+    "zoomMobile": 1.46,
+    "glints": [
+     [
+      0.335,
+      0.568
+     ],
+     [
+      0.389,
+      0.625
+     ],
+     [
+      0.397,
+      0.69
+     ],
+     [
+      0.265,
+      0.66
+     ],
+     [
+      0.31,
+      0.69
+     ],
+     [
+      0.343,
+      0.82
+     ]
+    ]
+   },
+   {
+    "eyebrow": "Prima",
+    "title": "Held close",
+    "subtitle": "One stone, given all the room it needs",
+    "collection": "prima",
+    "layout": "left",
+    "image": {
+     "url": "/img/hands-rings.jpg",
+     "alt": "Hands wearing diamond cluster rings",
+     "width": 1800,
+     "height": 1350
+    },
+    "focus": "50% 62%",
+    "focusMobile": "72% 100%",
+    "zoomMobile": 1.36,
+    "glints": [
+     [
+      0.694,
+      0.648
+     ],
+     [
+      0.742,
+      0.664
+     ],
+     [
+      0.68,
+      0.686
+     ],
+     [
+      0.722,
+      0.698
+     ],
+     [
+      0.675,
+      0.728
+     ],
+     [
+      0.228,
+      0.67
+     ]
+    ]
+   },
+   {
+    "eyebrow": "Étoile",
+    "title": "Worn every day",
+    "subtitle": "Small pieces that stay with you from morning on",
+    "collection": "etoile",
+    "layout": "bottom",
+    "image": {
+     "url": "/img/model-necklace.jpg",
+     "alt": "Woman in white wearing a diamond pendant and ring",
+     "width": 1800,
+     "height": 1200
+    },
+    "focus": "50% 35%",
+    "focusMobile": "49% 50%",
+    "zoomMobile": 1,
+    "glints": [
+     [
+      0.476,
+      0.466
+     ],
+     [
+      0.391,
+      0.292
+     ],
+     [
+      0.578,
+      0.3
+     ],
+     [
+      0.511,
+      0.425
+     ],
+     [
+      0.852,
+      0.558
+     ]
+    ]
+   }
+  ],
+  "promises": [
+   "Graded diamonds",
+   "Lifetime care",
+   "Private viewings",
+   "Bespoke work"
+  ],
+  "statement": {
+   "eyebrow": "The house of Avori",
+   "text": "Diamonds chosen with care, cut and polished to hold their fire for a lifetime.",
+   "linkLabel": "Step into the atelier"
+  },
+  "signature": [
+   {
+    "product": "etoile-pendant",
+    "image": {
+     "url": "/img/model-necklace.jpg",
+     "alt": "Pendant worn",
+     "width": 1800,
+     "height": 1200
+    },
+    "focus": "47% 45%"
+   },
+   {
+    "product": "ondine-line",
+    "image": {
+     "url": "/img/hand-bracelet.jpg",
+     "alt": "Bracelet worn",
+     "width": 1400,
+     "height": 1400
+    },
+    "focus": "30% 70%"
+   },
+   {
+    "product": "prima-solitaire",
+    "image": {
+     "url": "/img/hands-rings.jpg",
+     "alt": "Rings worn",
+     "width": 1800,
+     "height": 1350
+    },
+    "focus": "72% 65%"
+   },
+   {
+    "product": "etoile-drops",
+    "image": {
+     "url": "/img/model-earring.jpg",
+     "alt": "Earring worn",
+     "width": 1200,
+     "height": 1798
+    },
+    "focus": "50% 35%"
+   }
+  ],
+  "editorial": {
+   "collection": "verdure",
+   "eyebrow": "Verdure",
+   "title": "Deep colour beside white light",
+   "text": "Emerald and diamond, set so that each makes the other brighter.",
+   "linkLabel": "Explore Verdure",
+   "image": {
+    "url": "/img/neckline.jpg",
+    "alt": "Neckline with a fine diamond necklace",
+    "width": 1200,
+    "height": 1817
+   },
+   "productImage": {
+    "url": "/img/p-verdure-crest.jpg",
+    "alt": "Emerald ring with a diamond surround",
+    "width": 1000,
+    "height": 1000
+   }
+  },
+  "light": {
+   "eyebrow": "A study in light",
+   "title": "Hold their fire",
+   "lead": "Move your light across the stone",
+   "image": {
+    "url": "/img/stone.jpg",
+    "alt": "Round brilliant diamond solitaire ring",
+    "width": 1200,
+    "height": 800
+   },
+   "items": [
+    {
+     "label": "Cut",
+     "x": 0.5,
+     "y": 0.47,
+     "text": "The angles of the facets decide how much light comes back to your eye."
+    },
+    {
+     "label": "Colour",
+     "x": 0.43,
+     "y": 0.37,
+     "text": "The less tint a white diamond carries, the cleaner its light."
+    },
+    {
+     "label": "Clarity",
+     "x": 0.57,
+     "y": 0.56,
+     "text": "Clarity describes how free the stone is of marks, within and without."
+    },
+    {
+     "label": "Carat",
+     "x": 0.34,
+     "y": 0.56,
+     "text": "Carat is the weight of the stone. Cut decides how large it appears."
+    }
+   ]
+  },
+  "craft": {
+   "eyebrow": "The atelier",
+   "title": "How a piece is made",
+   "steps": [
+    {
+     "title": "Selection",
+     "text": "Each stone is chosen by eye, for the way it takes the light and gives it back.",
+     "image": {
+      "url": "/img/solitaire-light.jpg",
+      "alt": "Close view of a solitaire setting",
+      "width": 1200,
+      "height": 801
+     }
+    },
+    {
+     "title": "Design",
+     "text": "The piece is drawn around the stone, so that metal frames it and never crowds it.",
+     "image": {
+      "url": "/img/jeweller.jpg",
+      "alt": "Jeweller working at a bench",
+      "width": 1100,
+      "height": 1467
+     }
+    },
+    {
+     "title": "Setting",
+     "text": "Claws are shaped by hand and closed one at a time until the stone sits true.",
+     "image": {
+      "url": "/img/bench.jpg",
+      "alt": "Hands shaping a ring at the bench",
+      "width": 1100,
+      "height": 1650
+     }
+    },
+    {
+     "title": "Finishing",
+     "text": "Polished, inspected and checked once more before it is placed in your hands.",
+     "image": {
+      "url": "/img/p-prima-studs.jpg",
+      "alt": "Finished pair of diamond studs",
+      "width": 1000,
+      "height": 1000
+     }
+    }
+   ]
+  },
+  "categories": [
+   {
+    "label": "Rings",
+    "product": "prima-solitaire"
+   },
+   {
+    "label": "Earrings",
+    "product": "prima-studs"
+   },
+   {
+    "label": "Pendants",
+    "product": "etoile-pendant"
+   },
+   {
+    "label": "Bracelets",
+    "product": "ondine-line"
+   },
+   {
+    "label": "Emerald",
+    "product": "verdure-crest"
+   },
+   {
+    "label": "Gold",
+    "product": "etoile-drops"
+   }
+  ],
+  "viewing": {
+   "eyebrow": "Bespoke",
+   "title": "Something only yours",
+   "text": "Bring a stone, a drawing or only an idea. We will begin with a quiet conversation.",
+   "buttonLabel": "Book a private viewing",
+   "image": {
+    "url": "/img/model-earring.jpg",
+    "alt": "Woman wearing a drop earring",
+    "width": 1200,
+    "height": 1798
+   }
+  },
+  "journal": {
+   "title": "Notes from the atelier",
+   "notes": [
+    {
+     "slug": "choosing-an-emerald",
+     "kind": "Guide",
+     "title": "Choosing an emerald with your own eyes",
+     "image": {
+      "url": "/img/emerald-pedestal.jpg",
+      "alt": "Emerald ring",
+      "width": 1000,
+      "height": 1500
+     },
+     "body": "Look at colour first: an even, lively green matters more than size. Most emeralds carry small inclusions, so judge whether they distract from the life of the stone. Ask what treatment the stone has had, and ask to see it in daylight as well as under shop lights."
+    },
+    {
+     "slug": "at-the-setting-bench",
+     "kind": "Atelier",
+     "title": "An afternoon at the setting bench",
+     "image": {
+      "url": "/img/bench.jpg",
+      "alt": "Setting bench",
+      "width": 1100,
+      "height": 1650
+     },
+     "body": "Setting is slow work. The seat is cut to the stone, each claw is eased over a little at a time, and the stone is checked after every turn. A well set diamond should sit level, stay still and let light in from the sides."
+    },
+    {
+     "slug": "keeping-diamonds-bright",
+     "kind": "Care",
+     "title": "Keeping diamonds bright at home",
+     "image": {
+      "url": "/img/hands-rings.jpg",
+      "alt": "Diamond rings",
+      "width": 1800,
+      "height": 1350
+     },
+     "body": "Soak diamond pieces in warm water with a little mild soap, brush gently behind the stone with a soft brush, rinse and dry with a lint-free cloth. Emeralds are different: keep them away from ultrasonic cleaners and hot water. Have claws checked once a year."
+    },
+    {
+     "slug": "the-four-cs-simply",
+     "kind": "Guide",
+     "title": "The four Cs, said simply",
+     "image": {
+      "url": "/img/stone.jpg",
+      "alt": "Round brilliant diamond",
+      "width": 1200,
+      "height": 800
+     },
+     "body": "Cut is how well the facets are placed, and it matters most to how a diamond shines. Colour describes how little tint a white diamond has, graded from D downwards. Clarity records the small marks inside and on the stone. Carat is its weight, not its size.\nIf you must choose where to spend, start with cut. A well cut stone looks bright and often larger than a heavier stone cut deep."
+    },
+    {
+     "slug": "how-to-know-a-ring-size",
+     "kind": "Guide",
+     "title": "Finding a ring size without giving the surprise away",
+     "image": {
+      "url": "/img/hands-rings.jpg",
+      "alt": "Rings on a hand",
+      "width": 1800,
+      "height": 1350
+     },
+     "body": "Borrow a ring that is worn on the same finger of the same hand, and measure straight across its inside. Fingers are smaller in cold weather and in the morning, so measure later in the day.\nIf you are unsure, choose a little larger: most plain bands can be made smaller. Full stone bands are harder to resize, so tell us if you are choosing one."
+    },
+    {
+     "slug": "what-to-ask-before-buying",
+     "kind": "Advice",
+     "title": "Questions worth asking before you buy a diamond",
+     "image": {
+      "url": "/img/neckline.jpg",
+      "alt": "Diamond necklace",
+      "width": 1200,
+      "height": 1817
+     },
+     "body": "Ask whether the diamond is natural or laboratory grown, and ask to see it written on the invoice. Ask who graded it and read the report. Ask about treatments, for coloured stones above all.\nAsk what care and repair the maker offers afterwards, and what happens if you want to return or exchange the piece. Good answers come easily from a good house."
+    }
+   ]
+  },
+  "services": [
+   {
+    "title": "Care for your jewellery",
+    "text": "Cleaning and inspection, so every claw stays sound.",
+    "icon": "care"
+   },
+   {
+    "title": "Resizing and repair",
+    "text": "Adjustments made at the same bench where pieces begin.",
+    "icon": "ring"
+   },
+   {
+    "title": "Made to your brief",
+    "text": "From a first sketch to a finished piece, at your pace.",
+    "icon": "pencil"
+   }
+  ]
+ },
+ "pages": {
+  "atelier": {
+   "title": "The atelier",
+   "intro": "Avori is a small house for fine diamond jewellery. We would rather make one piece well than ten quickly.",
+   "sections": [
+    {
+     "title": "The stone comes first",
+     "text": "Every piece begins with a stone that has been looked at, turned in the light and chosen. The design follows the stone, never the other way round.",
+     "image": {
+      "url": "/img/solitaire-light.jpg",
+      "alt": "Solitaire setting",
+      "width": 1200,
+      "height": 801
+     }
+    },
+    {
+     "title": "Hands at the bench",
+     "text": "Our makers shape, set and polish by hand. It takes longer, and it is the reason a piece feels right when you hold it.",
+     "image": {
+      "url": "/img/jeweller.jpg",
+      "alt": "Jeweller at the bench",
+      "width": 1100,
+      "height": 1467
+     }
+    },
+    {
+     "title": "Made to be kept",
+     "text": "We build pieces to be worn for years: sound claws, comfortable bands and clasps that stay closed.",
+     "image": {
+      "url": "/img/bench.jpg",
+      "alt": "Hands at work",
+      "width": 1100,
+      "height": 1650
+     }
+    },
+    {
+     "title": "Drawn before it is made",
+     "text": "A piece starts on paper. Proportions, the height of a setting and the weight of a band are settled before any metal is melted, because they decide how a jewel feels on the hand.",
+     "image": {
+      "url": "/img/solitaire-light.jpg",
+      "alt": "Solitaire ring",
+      "width": 1200,
+      "height": 801
+     }
+    },
+    {
+     "title": "Checked twice",
+     "text": "Before a piece leaves the bench, every claw is tested, the clasp is opened and closed, and the surface is looked over under magnification. Then someone else looks again.",
+     "image": {
+      "url": "/img/jeweller.jpg",
+      "alt": "Inspection at the bench",
+      "width": 1100,
+      "height": 1467
+     }
+    }
+   ],
+   "values": [
+    {
+     "title": "Fewer, better",
+     "text": "We would rather show a small number of pieces we believe in than fill a case."
+    },
+    {
+     "title": "Plain words",
+     "text": "What a stone is, how it was treated and what it weighs is written down and shared."
+    },
+    {
+     "title": "Care after",
+     "text": "A jewel is worn for years. We want to see it again for cleaning and checks."
+    }
+   ]
+  },
+  "bespoke": {
+   "title": "Bespoke",
+   "intro": "A commission is a conversation. Bring a stone, a photograph or only an occasion.",
+   "steps": [
+    {
+     "title": "Talk",
+     "text": "We listen to what the piece is for, who will wear it and what you would like to spend."
+    },
+    {
+     "title": "Draw",
+     "text": "You see sketches and, where useful, a computer model. Nothing is made until you are happy."
+    },
+    {
+     "title": "Make",
+     "text": "The stone is chosen, the metal cast and shaped, and the piece set by hand."
+    },
+    {
+     "title": "Hand over",
+     "text": "You see it on, we adjust the fit and explain how to care for it."
+    }
+   ],
+   "image": {
+    "url": "/img/model-earring.jpg",
+    "alt": "Woman wearing a drop earring",
+    "width": 1200,
+    "height": 1798
+   },
+   "ideas": [
+    {
+     "title": "An engagement ring",
+     "text": "Around a stone you choose with us, in the metal and setting that suit the wearer."
+    },
+    {
+     "title": "A family stone, reset",
+     "text": "Stones from an older piece, given a new setting they can be worn in."
+    },
+    {
+     "title": "A pair of bands",
+     "text": "Two rings made to sit together, each fitted to its own hand."
+    },
+    {
+     "title": "A gift with a date",
+     "text": "A small piece marked for a birth, an anniversary or an achievement."
+    }
+   ]
+  },
+  "policies": [
+   {
+    "slug": "shipping",
+    "title": "Shipping",
+    "body": [
+     "Orders are sent insured and must be received in person with a signature.",
+     "Dispatch time: [to be confirmed]. Delivery areas: [to be confirmed]. Shipping charges: [to be confirmed]."
+    ]
+   },
+   {
+    "slug": "returns",
+    "title": "Returns and refunds",
+    "body": [
+     "Return period: [to be confirmed]. Pieces must be unworn and returned with their certificate and packaging.",
+     "Made-to-order and engraved pieces: [to be confirmed].",
+     "Refund method and time: [to be confirmed]."
+    ]
+   },
+   {
+    "slug": "privacy",
+    "title": "Privacy",
+    "body": [
+     "We collect the details you give us (name, phone, email, address) to answer you, deliver orders and keep invoices.",
+     "We send marketing email only if you ask for it, and every such email has an unsubscribe link.",
+     "Payment card details are handled by the payment provider and are not stored by us.",
+     "To see, correct or delete your details, write to hello@avoriatelier.com."
+    ]
+   },
+   {
+    "slug": "terms",
+    "title": "Terms of sale",
+    "body": [
+     "Prices are in Indian rupees. Taxes: [to be confirmed whether prices include GST].",
+     "A sale is complete when payment is received and the order is confirmed.",
+     "Seller name, address and GST number: [to be confirmed]."
+    ]
+   }
+  ],
+  "engagement": {
+   "title": "Engagement and wedding",
+   "intro": "A ring is worn every day for a very long time. Take your time with it; we will.",
+   "image": {
+    "url": "/img/hands-rings.jpg",
+    "alt": "Diamond rings on a hand",
+    "width": 1800,
+    "height": 1350
+   },
+   "sections": [
+    {
+     "title": "Start with the wearer",
+     "text": "Do they work with their hands, wear gold or white metal, like quiet things or bright ones? The answers shape the setting more than any trend."
+    },
+    {
+     "title": "Choose the stone",
+     "text": "Look at several diamonds side by side. The eye notices differences that a report cannot describe, above all in how a stone catches light."
+    },
+    {
+     "title": "Fit it properly",
+     "text": "A ring should slide over the knuckle with a little resistance and sit without turning. We measure at the viewing and adjust before handing over."
+    }
+   ],
+   "shapes": [
+    {
+     "title": "Round brilliant",
+     "text": "The classic, cut to return as much light as possible."
+    },
+    {
+     "title": "Cushion",
+     "text": "A softened square with a warm, broad sparkle."
+    },
+    {
+     "title": "Oval",
+     "text": "Looks long and generous on the finger."
+    },
+    {
+     "title": "Emerald cut",
+     "text": "Calm, long flashes of light; shows clarity clearly."
+    }
+   ]
+  },
+  "gifts": {
+   "title": "Gifts",
+   "intro": "Choose by the moment, or by what you would like to spend.",
+   "groups": [
+    {
+     "title": "Under ₹1,00,000",
+     "text": "A first fine piece: small, easy to wear.",
+     "min": 0,
+     "max": 100000
+    },
+    {
+     "title": "₹1,00,000 to ₹2,00,000",
+     "text": "For birthdays and anniversaries worth marking.",
+     "min": 100000,
+     "max": 200000
+    },
+    {
+     "title": "Above ₹2,00,000",
+     "text": "For the occasions that happen once.",
+     "min": 200000,
+     "max": 1000000000
+    }
+   ],
+   "moments": [
+    {
+     "title": "A birthday",
+     "text": "Studs or a pendant that can be worn the same day."
+    },
+    {
+     "title": "An anniversary",
+     "text": "A line bracelet, one stone for each part of the story."
+    },
+    {
+     "title": "A new beginning",
+     "text": "A slim ring, stacked later with others."
+    }
+   ]
+  },
+  "diamondGuide": {
+   "title": "Diamond guide",
+   "intro": "What decides how a diamond looks, in plain words.",
+   "image": {
+    "url": "/img/stone.jpg",
+    "alt": "Round brilliant diamond ring",
+    "width": 1200,
+    "height": 800
+   },
+   "sections": [
+    {
+     "title": "Cut",
+     "text": "Cut is the work of the cutter: the angles and proportions of the facets. It decides how much light comes back to your eye, so it matters more than anything else to the sparkle. Grades usually run from Excellent to Poor."
+    },
+    {
+     "title": "Colour",
+     "text": "White diamonds are graded for how little colour they have, from D (colourless) towards Z (light yellow or brown). Differences near the top are hard to see once a stone is set."
+    },
+    {
+     "title": "Clarity",
+     "text": "Almost every diamond has tiny marks. Scales run from Flawless, through VVS and VS (very small marks), to SI and I. Many VS stones look clean to the unaided eye."
+    },
+    {
+     "title": "Carat",
+     "text": "One carat is 0.2 grams. Two stones of the same weight can look different in size, depending on how deep they are cut."
+    },
+    {
+     "title": "Natural and laboratory grown",
+     "text": "Both are diamond. One formed in the earth, the other was grown in a laboratory. They are priced differently, and which one you are buying should always be written down."
+    },
+    {
+     "title": "Grading reports",
+     "text": "A grading report from an independent laboratory records the stone's measurements and grades. Ask to read it before you buy."
+    }
+   ]
+  },
+  "careGuide": {
+   "title": "Care guide",
+   "intro": "A few quiet habits keep jewellery bright and safe for years.",
+   "image": {
+    "url": "/img/bench.jpg",
+    "alt": "Jeweller working on a ring",
+    "width": 1100,
+    "height": 1650
+   },
+   "sections": [
+    {
+     "title": "Wearing",
+     "text": "Put jewellery on last, after perfume, lotion and hair products. Take rings off for the gym, gardening and heavy work."
+    },
+    {
+     "title": "Cleaning diamonds",
+     "text": "Soak in warm water with a little mild soap, brush gently behind the stones with a soft brush, rinse and dry with a lint-free cloth."
+    },
+    {
+     "title": "Cleaning emeralds and pearls",
+     "text": "Use only a soft damp cloth. Keep them away from ultrasonic cleaners, steam, hot water and chemicals."
+    },
+    {
+     "title": "Gold and platinum",
+     "text": "Fine scratches are normal. Platinum takes on a soft patina; either metal can be polished again at the bench."
+    },
+    {
+     "title": "Storing",
+     "text": "Keep each piece in its own pouch or box. Diamonds scratch other stones and metals."
+    },
+    {
+     "title": "Checking",
+     "text": "Have claws and clasps checked once a year, and at once if a stone moves or a clasp feels loose."
+    }
+   ]
+  },
+  "ringSize": {
+   "title": "Ring size guide",
+   "intro": "Measure a ring that already fits, then compare. We confirm the size at your viewing.",
+   "image": {
+    "url": "/img/emerald-pedestal.jpg",
+    "alt": "Slim ring",
+    "width": 1000,
+    "height": 1500
+   },
+   "steps": [
+    {
+     "title": "Pick the right ring",
+     "text": "Use one worn on the same finger of the same hand."
+    },
+    {
+     "title": "Measure inside",
+     "text": "Measure straight across the inside of the ring in millimetres: that is the diameter."
+    },
+    {
+     "title": "Read the table",
+     "text": "Find the closest diameter. Between two sizes, take the larger."
+    }
+   ],
+   "chart": [
+    {
+     "size": "6",
+     "diameter": "14.6",
+     "circumference": "46"
+    },
+    {
+     "size": "8",
+     "diameter": "15.3",
+     "circumference": "48"
+    },
+    {
+     "size": "10",
+     "diameter": "15.9",
+     "circumference": "50"
+    },
+    {
+     "size": "12",
+     "diameter": "16.6",
+     "circumference": "52"
+    },
+    {
+     "size": "14",
+     "diameter": "17.2",
+     "circumference": "54"
+    },
+    {
+     "size": "16",
+     "diameter": "17.8",
+     "circumference": "56"
+    },
+    {
+     "size": "18",
+     "diameter": "18.5",
+     "circumference": "58"
+    },
+    {
+     "size": "20",
+     "diameter": "19.1",
+     "circumference": "60"
+    },
+    {
+     "size": "22",
+     "diameter": "19.7",
+     "circumference": "62"
+    },
+    {
+     "size": "24",
+     "diameter": "20.4",
+     "circumference": "64"
+    }
+   ]
+  },
+  "faq": {
+   "title": "Questions",
+   "intro": "Answers to what we are asked most.",
+   "groups": [
+    {
+     "title": "Viewings",
+     "items": [
+      {
+       "q": "How do I book a private viewing?",
+       "a": "Choose a day and time with the Book a viewing button, or write to us. We confirm the appointment with you."
+      },
+      {
+       "q": "Do I have to buy at a viewing?",
+       "a": "No. A viewing is for looking, trying on and asking questions."
+      },
+      {
+       "q": "Can I ask to see particular pieces?",
+       "a": "Yes. Name them in your request and we will have them ready if they are available."
+      }
+     ]
+    },
+    {
+     "title": "Bespoke",
+     "items": [
+      {
+       "q": "Can you use my own stone?",
+       "a": "In most cases, yes. We look at it first to be sure it can be set safely."
+      },
+      {
+       "q": "How long does a commission take?",
+       "a": "It depends on the design and the stone. We give you a date before work begins: [typical time to be confirmed]."
+      },
+      {
+       "q": "When do I pay?",
+       "a": "[Advance and balance terms to be confirmed]."
+      }
+     ]
+    },
+    {
+     "title": "Orders and delivery",
+     "items": [
+      {
+       "q": "How can I pay online?",
+       "a": "At checkout, through our payment provider. Card and UPI details are handled by the provider and are not stored by us."
+      },
+      {
+       "q": "Is delivery insured?",
+       "a": "[Delivery and insurance terms to be confirmed]."
+      },
+      {
+       "q": "Can I return a piece?",
+       "a": "Please read the returns policy: [return period to be confirmed]."
+      }
+     ]
+    },
+    {
+     "title": "Care",
+     "items": [
+      {
+       "q": "How often should jewellery be checked?",
+       "a": "Once a year, and at once if a stone moves or a clasp feels loose."
+      },
+      {
+       "q": "Can a ring be resized?",
+       "a": "Most can. Bands set with stones all the way round are harder, so ask before you buy."
+      }
+     ]
+    }
+   ]
+  },
+  "collectionNotes": [
+   {
+    "collection": "prima",
+    "story": "A solitaire looks simple and is not. The stone has nowhere to hide, so its cut has to be right, and the claws have to hold it firmly while staying out of sight.",
+    "points": [
+     {
+      "title": "One stone",
+      "text": "Chosen on its own, for the way it takes light."
+     },
+     {
+      "title": "Quiet settings",
+      "text": "Fine claws and slim shoulders."
+     },
+     {
+      "title": "Made to wear with a band",
+      "text": "Low enough to sit beside a wedding ring."
+     }
+    ]
+   },
+   {
+    "collection": "verdure",
+    "story": "Green and white make each other stronger. Verdure sets emeralds where the colour can be seen deeply, with diamonds close by to lift it.",
+    "points": [
+     {
+      "title": "Colour first",
+      "text": "Each emerald is picked by eye for its green."
+     },
+     {
+      "title": "Gentle setting",
+      "text": "Bezels and soft claws protect the stone."
+     },
+     {
+      "title": "Honest about treatment",
+      "text": "Any treatment is told to you."
+     }
+    ]
+   },
+   {
+    "collection": "ondine",
+    "story": "A line of diamonds only works when the stones match. Ondine pieces are set link by link so they move like cloth and sit flat on the skin.",
+    "points": [
+     {
+      "title": "Matched stones",
+      "text": "Sorted for size and colour before setting."
+     },
+     {
+      "title": "Supple links",
+      "text": "Follows the wrist without twisting."
+     },
+     {
+      "title": "Secure clasps",
+      "text": "Box clasp with a safety catch."
+     }
+    ]
+   },
+   {
+    "collection": "etoile",
+    "story": "Étoile is the jewellery you forget you are wearing. Light, smooth and easy to put on, made for every day rather than a few.",
+    "points": [
+     {
+      "title": "Light to wear",
+      "text": "Comfortable from morning to night."
+     },
+     {
+      "title": "Easy to layer",
+      "text": "Pieces that sit well together."
+     },
+     {
+      "title": "A first fine piece",
+      "text": "A good place to begin."
+     }
+    ]
+   }
+  ]
+ },
+ "collections": [
+  {
+   "slug": "prima",
+   "name": "Prima",
+   "kind": "Solitaires",
+   "line": "One stone, given all the room.",
+   "description": "Prima begins with a single diamond. Everything around it is drawn to be quiet, so that the cut can do its work.",
+   "image": {
+    "url": "/img/solitaire-light.jpg",
+    "alt": "Solitaire ring close up",
+    "width": 1200,
+    "height": 801
+   }
+  },
+  {
+   "slug": "verdure",
+   "name": "Verdure",
+   "kind": "Emerald and diamond",
+   "line": "Deep colour beside white light.",
+   "description": "Emerald and diamond, set so that each makes the other brighter. Every emerald is chosen for its colour first.",
+   "image": {
+    "url": "/img/emerald-pedestal.jpg",
+    "alt": "Emerald ring on a pedestal",
+    "width": 1000,
+    "height": 1500
+   }
+  },
+  {
+   "slug": "ondine",
+   "name": "Ondine",
+   "kind": "Diamond lines",
+   "line": "An unbroken run of stones.",
+   "description": "Ondine is movement: lines of matched diamonds that follow the wrist and the neck.",
+   "image": {
+    "url": "/img/hand-bracelet.jpg",
+    "alt": "Diamond line bracelets",
+    "width": 1400,
+    "height": 1400
+   }
+  },
+  {
+   "slug": "etoile",
+   "name": "Étoile",
+   "kind": "Everyday fine jewellery",
+   "line": "Small pieces for every day.",
+   "description": "Étoile is for the days in between: light pieces to put on in the morning and forget about.",
+   "image": {
+    "url": "/img/model-earring.jpg",
+    "alt": "Woman wearing a drop earring",
+    "width": 1200,
+    "height": 1798
+   }
+  }
+ ],
+ "products": [
+  {
+   "slug": "prima-solitaire",
+   "name": "Prima Solitaire Ring",
+   "collection": "prima",
+   "category": "Rings",
+   "material": "Platinum · 1.02 ct",
+   "price": 385000,
+   "description": "A single round brilliant held high on fine claws, with a line of small diamonds along the band. Made for the stone to be seen from every side.",
+   "specs": [
+    {
+     "label": "Metal",
+     "value": "Platinum"
+    },
+    {
+     "label": "Diamond weight",
+     "value": "1.02 ct"
+    },
+    {
+     "label": "Certificate",
+     "value": "Shared before purchase"
+    },
+    {
+     "label": "Made in",
+     "value": "Avori atelier"
+    }
+   ],
+   "image": {
+    "url": "/img/p-prima-solitaire.jpg",
+    "alt": "Round brilliant solitaire ring",
+    "width": 1000,
+    "height": 1000
+   },
+   "gallery": [],
+   "featured": true,
+   "available": true,
+   "worn": {
+    "url": "/img/hands-rings.jpg",
+    "alt": "Diamond rings worn on the hand",
+    "width": 1800,
+    "height": 1350
+   }
+  },
+  {
+   "slug": "etoile-pendant",
+   "name": "Étoile Halo Pendant",
+   "collection": "etoile",
+   "category": "Necklaces",
+   "material": "18k white gold · 0.45 ct",
+   "price": 95000,
+   "description": "A cushion of small diamonds on a fine box chain. Light enough to wear all day, bright enough for the evening.",
+   "specs": [
+    {
+     "label": "Metal",
+     "value": "18k white gold"
+    },
+    {
+     "label": "Diamond weight",
+     "value": "0.45 ct"
+    },
+    {
+     "label": "Certificate",
+     "value": "Shared before purchase"
+    },
+    {
+     "label": "Made in",
+     "value": "Avori atelier"
+    }
+   ],
+   "image": {
+    "url": "/img/p-etoile-pendant.jpg",
+    "alt": "Cushion halo diamond pendant",
+    "width": 1000,
+    "height": 1000
+   },
+   "gallery": [],
+   "featured": true,
+   "available": true,
+   "worn": {
+    "url": "/img/model-necklace.jpg",
+    "alt": "Pendant worn at the neckline",
+    "width": 1800,
+    "height": 1200
+   }
+  },
+  {
+   "slug": "ondine-line",
+   "name": "Ondine Line Bracelet",
+   "collection": "ondine",
+   "category": "Bracelets",
+   "material": "18k white gold · 5.40 ct",
+   "price": 560000,
+   "description": "An unbroken run of diamonds, each set to move with the wrist. A secure box clasp keeps it in place.",
+   "specs": [
+    {
+     "label": "Metal",
+     "value": "18k white gold"
+    },
+    {
+     "label": "Diamond weight",
+     "value": "5.40 ct"
+    },
+    {
+     "label": "Certificate",
+     "value": "Shared before purchase"
+    },
+    {
+     "label": "Made in",
+     "value": "Avori atelier"
+    }
+   ],
+   "image": {
+    "url": "/img/p-ondine-line.jpg",
+    "alt": "Diamond line bracelet",
+    "width": 1000,
+    "height": 1000
+   },
+   "gallery": [],
+   "featured": true,
+   "available": true,
+   "worn": {
+    "url": "/img/hand-bracelet.jpg",
+    "alt": "Line bracelets on the wrist",
+    "width": 1400,
+    "height": 1400
+   }
+  },
+  {
+   "slug": "prima-studs",
+   "name": "Prima Halo Studs",
+   "collection": "prima",
+   "category": "Earrings",
+   "material": "18k white gold · 0.80 ct",
+   "price": 145000,
+   "description": "A pair of round diamonds, each framed by a close halo. Screw backs hold them securely.",
+   "specs": [
+    {
+     "label": "Metal",
+     "value": "18k white gold"
+    },
+    {
+     "label": "Diamond weight",
+     "value": "0.80 ct"
+    },
+    {
+     "label": "Certificate",
+     "value": "Shared before purchase"
+    },
+    {
+     "label": "Made in",
+     "value": "Avori atelier"
+    }
+   ],
+   "image": {
+    "url": "/img/p-prima-studs.jpg",
+    "alt": "Pair of halo diamond studs",
+    "width": 1000,
+    "height": 1000
+   },
+   "gallery": [],
+   "featured": true,
+   "available": true
+  },
+  {
+   "slug": "verdure-crest",
+   "name": "Verdure Crest Ring",
+   "collection": "verdure",
+   "category": "Rings",
+   "material": "18k gold · emerald",
+   "price": 420000,
+   "description": "A rounded emerald in a hand-engraved bezel, ringed with diamonds. A piece with weight and presence.",
+   "specs": [
+    {
+     "label": "Metal",
+     "value": "18k yellow and white gold"
+    },
+    {
+     "label": "Diamond weight",
+     "value": "1.10 ct"
+    },
+    {
+     "label": "Certificate",
+     "value": "Shared before purchase"
+    },
+    {
+     "label": "Made in",
+     "value": "Avori atelier"
+    }
+   ],
+   "image": {
+    "url": "/img/p-verdure-crest.jpg",
+    "alt": "Emerald ring with a diamond surround",
+    "width": 1000,
+    "height": 1000
+   },
+   "gallery": [],
+   "featured": true,
+   "available": true
+  },
+  {
+   "slug": "etoile-drops",
+   "name": "Étoile Drop Earrings",
+   "collection": "etoile",
+   "category": "Earrings",
+   "material": "18k yellow gold",
+   "price": 115000,
+   "description": "Soft teardrop forms in polished gold with a textured heart that catches the light as you turn.",
+   "specs": [
+    {
+     "label": "Metal",
+     "value": "18k yellow gold"
+    },
+    {
+     "label": "Certificate",
+     "value": "Shared before purchase"
+    },
+    {
+     "label": "Made in",
+     "value": "Avori atelier"
+    }
+   ],
+   "image": {
+    "url": "/img/p-etoile-drops.jpg",
+    "alt": "Gold teardrop earrings",
+    "width": 1000,
+    "height": 1000
+   },
+   "gallery": [],
+   "featured": true,
+   "available": true,
+   "worn": {
+    "url": "/img/model-earring.jpg",
+    "alt": "Drop earring worn",
+    "width": 1200,
+    "height": 1798
+   }
+  },
+  {
+   "slug": "verdure-baguette",
+   "name": "Verdure Baguette Ring",
+   "collection": "verdure",
+   "category": "Rings",
+   "material": "18k yellow gold · emerald",
+   "price": 68000,
+   "description": "A slim band with a baguette emerald and two small diamonds beside it. Made to be worn alone or stacked.",
+   "specs": [
+    {
+     "label": "Metal",
+     "value": "18k yellow gold"
+    },
+    {
+     "label": "Diamond weight",
+     "value": "0.06 ct"
+    },
+    {
+     "label": "Certificate",
+     "value": "Shared before purchase"
+    },
+    {
+     "label": "Made in",
+     "value": "Avori atelier"
+    }
+   ],
+   "image": {
+    "url": "/img/p-verdure-baguette.jpg",
+    "alt": "Slim emerald baguette ring",
+    "width": 1000,
+    "height": 1000
+   },
+   "gallery": [],
+   "featured": true,
+   "available": true
+  },
+  {
+   "slug": "ondine-double",
+   "name": "Ondine Double Line",
+   "collection": "ondine",
+   "category": "Bracelets",
+   "material": "18k white gold · 3.10 ct",
+   "price": 340000,
+   "description": "Two fine lines of diamonds worn as one, flat and supple against the skin.",
+   "specs": [
+    {
+     "label": "Metal",
+     "value": "18k white gold"
+    },
+    {
+     "label": "Diamond weight",
+     "value": "3.10 ct"
+    },
+    {
+     "label": "Certificate",
+     "value": "Shared before purchase"
+    },
+    {
+     "label": "Made in",
+     "value": "Avori atelier"
+    }
+   ],
+   "image": {
+    "url": "/img/p-ondine-double.jpg",
+    "alt": "Double diamond line bracelet",
+    "width": 1000,
+    "height": 1000
+   },
+   "gallery": [],
+   "featured": true,
+   "available": true
+  },
+  {
+   "slug": "prima-petite",
+   "name": "Prima Petite Ring",
+   "collection": "prima",
+   "category": "Rings",
+   "material": "18k white gold · 0.30 ct",
+   "price": 120000,
+   "description": "A smaller solitaire with a faceted setting that makes the stone read larger. A quiet first diamond.",
+   "specs": [
+    {
+     "label": "Metal",
+     "value": "18k white gold"
+    },
+    {
+     "label": "Diamond weight",
+     "value": "0.30 ct"
+    },
+    {
+     "label": "Certificate",
+     "value": "Shared before purchase"
+    },
+    {
+     "label": "Made in",
+     "value": "Avori atelier"
+    }
+   ],
+   "image": {
+    "url": "/img/p-prima-petite.jpg",
+    "alt": "Petite solitaire ring",
+    "width": 1000,
+    "height": 1000
+   },
+   "gallery": [],
+   "featured": false,
+   "available": true
+  }
+ ]
+}
