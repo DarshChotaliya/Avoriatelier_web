@@ -1,44 +1,64 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
+import { price } from '@/lib/format';
 import type { Home } from '@/lib/types';
 import { useInView } from '@/lib/hooks';
-import { Gem } from '../Icons';
-import { Reveal, Twinkles, Words } from '../Motion';
+import { Reveal, Words } from '../Motion';
 import { useUI } from '../UIProvider';
 
+// The piece shown beside the model photo, which is wearing it.
+const WORN = { photo: '/img/avori/a0.jpg', product: 'leaf-necklace' };
+
 export function Statement({ data }: { data: Home['statement'] }) {
-  const [ref, inView] = useInView<HTMLElement>({ once: true });
+  const { find, t } = useUI();
+  const [ref, seen] = useInView<HTMLElement>({ once: true });
+  const piece = find(WORN.product);
   return (
-    <section ref={ref} className="statement">
-      <div className={`gem-wrap${inView ? ' in' : ''}`}>
-        <Gem className="gem" />
-        <Twinkles points={[{ x: '46%', y: '-18%', size: 22, delay: 0.4 }, { x: '-30%', y: '58%', size: 16, delay: 1.3 }, { x: '116%', y: '78%', size: 12, delay: 2 }]} />
+    <section ref={ref} className={`find${seen ? ' seen' : ''}`}>
+      <div className="find-photo"><Image src={WORN.photo} alt={piece?.worn?.alt ?? ''} fill sizes="(max-width: 900px) 100vw, 50vw" /></div>
+      <div className="find-side">
+        <p className="eyebrow">{data.eyebrow}</p>
+        <Words text={data.text} />
+        {piece && (
+          <Reveal>
+            <Link className="find-piece" href={`/jewellery/${piece.slug}`}>
+              <span><Image src={piece.image.url} alt={piece.image.alt} fill sizes="(max-width: 900px) 70vw, 340px" /></span>
+              <strong>{piece.name}</strong>
+              <em>{t(price(piece.price))}</em>
+            </Link>
+          </Reveal>
+        )}
+        <Reveal delay={0.1}><Link className="link" href="/atelier">{data.linkLabel}</Link></Reveal>
       </div>
-      <Reveal><p className="eyebrow">{data.eyebrow}</p></Reveal>
-      <Words text={data.text} />
-      <Reveal delay={0.2}><Link className="link" href="/atelier">{data.linkLabel}</Link></Reveal>
     </section>
   );
 }
 
+const SIDES = [['/img/avori/a52.jpg', 'Pearl ring worn on the hand'], ['/img/avori/a62.jpg', 'Line bracelet worn on the wrist']] as const;
+
 export function Journal({ data }: { data: Home['journal'] }) {
   const { t } = useUI();
+  const [ref, seen] = useInView<HTMLElement>({ once: true });
+  const photo = ([src, alt]: readonly [string, string]) => (
+    <div className="duo-photo"><Image src={src} alt={alt} fill sizes="(max-width: 900px) 50vw, 30vw" /></div>
+  );
   return (
-    <section className="journal">
-      <header className="center"><Words text={data.title} /></header>
-      <div className="notes">
-        {data.notes.slice(0, 3).map((note, i) => (
-          <Reveal key={note.slug} delay={i * 0.12}>
-            <Link className="note" href={`/journal/${note.slug}`}>
-              <span><Image src={note.image.url} alt={note.image.alt} fill sizes="(max-width: 900px) 72vw, 420px" /></span>
+    <section ref={ref} className={`duo${seen ? ' seen' : ''}`}>
+      {photo(SIDES[0])}
+      <div className="duo-mid">
+        <h2>{data.title}</h2>
+        {data.notes.slice(0, 2).map((note, i) => (
+          <Reveal key={note.slug} delay={0.1 + i * 0.15}>
+            <Link className="duo-note" href={`/journal/${note.slug}`}>
+              <h3>{note.title}</h3>
               <em>{note.kind}</em>
-              <strong>{note.title}</strong>
             </Link>
           </Reveal>
         ))}
+        <Link className="link" href="/journal">{t('All notes')}</Link>
       </div>
-      <p className="journal-all"><Link className="link" href="/journal">{t('All notes')}</Link></p>
+      {photo(SIDES[1])}
     </section>
   );
 }

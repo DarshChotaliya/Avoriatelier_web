@@ -18,7 +18,7 @@ export default async function Page() {
       <div className="faq-groups">
         {faq.groups.map((g) => <section key={g.title}><h2>{g.title}</h2><Questions items={g.items} /></section>)}
       </div>
-      <Invite image="/img/model-earring.jpg" title={t('Something else?')} text={t('Write to us and a person will answer.')} href="/contact" label={t('Contact us')} />
+      <Invite image="/img/avori/a57.jpg" title={t('Something else?')} text={t('Write to us and a person will answer.')} href="/contact" label={t('Contact us')} />
     </div>
   );
 }

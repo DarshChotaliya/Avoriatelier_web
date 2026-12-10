@@ -54,7 +54,7 @@ export default async function CollectionPage({ params }: Params) {
           </Link>
         ))}
       </div>
-      <Invite image="/img/model-earring.jpg" title="See it in person" text="Ask for the pieces you like and we will have them ready." href="/contact" label="Arrange a viewing" />
+      <Invite image="/img/avori/a57.jpg" title="See it in person" text="Ask for the pieces you like and we will have them ready." href="/contact" label="Arrange a viewing" />
     </>
   );
 }

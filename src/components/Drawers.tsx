@@ -35,31 +35,31 @@ function useMenuItems(): MenuItem[] {
   const banner = (title: string, href: string, image: string, focus?: string): Banner => ({ title, href, image, focus, dark: PALE.has(image) });
   return [
     { key: 'jewellery', label: 'Jewellery', href: '/jewellery', all: 'All jewellery', banners: [
-      banner('Rings', '/jewellery?type=Rings', '/img/hands-rings.jpg', '60% 70%'),
-      banner('Earrings', '/jewellery?type=Earrings', '/img/model-earring.jpg', '50% 35%'),
-      banner('Necklaces', '/jewellery?type=Necklaces', '/img/neckline.jpg', '50% 45%'),
-      banner('Bracelets', '/jewellery?type=Bracelets', '/img/hand-bracelet.jpg', '40% 70%'),
+      banner('Rings', '/jewellery?type=Rings', '/img/avori/a52.jpg', '60% 70%'),
+      banner('Earrings', '/jewellery?type=Earrings', '/img/avori/a57.jpg', '50% 35%'),
+      banner('Necklaces', '/jewellery?type=Necklaces', '/img/avori/a0.jpg', '50% 45%'),
+      banner('Bracelets', '/jewellery?type=Bracelets', '/img/avori/a62.jpg', '40% 70%'),
     ] },
     { key: 'collections', label: 'Collections', href: '/collections', all: 'All collections',
       banners: collections.map((c) => banner(c.name, `/collections/${c.slug}`, c.image.url, '50% 55%')) },
     { key: 'engagement', label: 'Engagement & wedding', href: '/engagement', all: 'All engagement', banners: [
-      banner('Engagement rings', '/engagement', '/img/hands-rings.jpg', '65% 65%'),
-      banner('Choosing a diamond', '/guides/diamond', '/img/stone.jpg'),
-      banner('Find your ring size', '/guides/ring-size', '/img/emerald-pedestal.jpg', '50% 52%'),
+      banner('Engagement rings', '/engagement', '/img/avori/a52.jpg', '65% 65%'),
+      banner('Choosing a diamond', '/guides/diamond', '/img/avori/a21.jpg'),
+      banner('Find your ring size', '/guides/ring-size', '/img/avori/a26.jpg', '50% 52%'),
     ] },
     { key: 'gifts', label: 'Gifts', href: '/gifts', all: 'All gift ideas', banners: [
-      banner('For a birthday', '/gifts', '/img/model-necklace.jpg', '50% 40%'),
-      banner('For an anniversary', '/gifts', '/img/hand-bracelet.jpg', '35% 68%'),
-      banner('For every day', '/collections/etoile', '/img/model-earring.jpg', '50% 40%'),
+      banner('For a birthday', '/gifts', '/img/avori/a0.jpg', '50% 40%'),
+      banner('For an anniversary', '/gifts', '/img/avori/a62.jpg', '35% 68%'),
+      banner('For every day', '/collections/etoile', '/img/avori/a57.jpg', '50% 40%'),
     ] },
     { key: 'bespoke', label: 'Bespoke', href: '/bespoke', all: 'About bespoke', banners: [
-      banner('A piece of your own', '/bespoke', '/img/jeweller.jpg', '50% 35%'),
-      banner('Book a private viewing', '/contact', '/img/neckline.jpg', '50% 55%'),
+      banner('A piece of your own', '/bespoke', '/img/avori/a46.jpg', '50% 35%'),
+      banner('Book a private viewing', '/contact', '/img/avori/a0.jpg', '50% 55%'),
     ] },
     { key: 'atelier', label: 'The atelier', href: '/atelier', all: 'About the atelier', banners: [
-      banner('How a piece is made', '/atelier', '/img/bench.jpg', '50% 55%'),
-      banner('Journal', '/journal', '/img/solitaire-light.jpg', '60% 50%'),
-      banner('Care guide', '/guides/care', '/img/jeweller.jpg', '50% 60%'),
+      banner('How a piece is made', '/atelier', '/img/avori/a7.jpg', '50% 55%'),
+      banner('Journal', '/journal', '/img/avori/a38.jpg', '60% 50%'),
+      banner('Care guide', '/guides/care', '/img/avori/a46.jpg', '50% 60%'),
     ] },
   ];
 }

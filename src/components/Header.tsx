@@ -11,7 +11,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   // The home page and collection pages open on a large dark photo; there the header starts see-through.
-  const clear = !scrolled && (pathname === '/' || /^\/collections\/[^/]+$/.test(pathname));
+  const isHome = pathname === '/';
+  const clear = !scrolled && (isHome || pathname === '/jewellery' || /^\/collections\/[^/]+$/.test(pathname));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -21,7 +22,7 @@ export function Header() {
   }, []);
 
   return (
-    <header className={`head${clear ? ' is-clear' : ''}`}>
+    <header className={`head${clear ? ' is-clear' : ''}${clear && isHome ? ' is-home-clear' : ''}`}>
       <div className="head-side">
         <button className="head-btn" onClick={() => open({ kind: 'menu' })} aria-label={t('Open menu')}>
           <Icon name="menu" /><span className="wide">{t('Menu')}</span>

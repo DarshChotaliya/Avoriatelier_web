@@ -3,14 +3,13 @@ import Link from 'next/link';
 import { getT } from '@/lib/i18n-server';
 import type { Settings } from '@/lib/types';
 import { Reveal } from './Motion';
+import { Newsletter } from './Newsletter';
 
 export async function Footer({ settings }: { settings: Settings }) {
   const t = await getT();
   return (
     <footer className="foot">
-      <Reveal>
-        <Image src="/img/logo-white-full.png" alt={`${settings.brandName}: ${settings.tagline}`} width={700} height={246} className="foot-logo" />
-      </Reveal>
+      <Newsletter />
       <div className="foot-cols">
         <nav aria-label={t('Jewellery')}>
           <h3>{t('Jewellery')}</h3>
@@ -26,10 +25,13 @@ export async function Footer({ settings }: { settings: Settings }) {
         </nav>
         <nav aria-label={t('Policies')}>
           <h3>{t('Policies')}</h3>
-          <Link href="/policies/shipping">{t('Shipping')}</Link><Link href="/policies/returns">{t('Returns')}</Link><Link href="/policies/privacy">{t('Privacy')}</Link><Link href="/policies/terms">{t('Terms')}</Link>
+          <Link href="/policies/shipping">{t('Shipping')}</Link><Link href="/policies/returns">{t('Returns')}</Link><Link href="/policies/privacy">{t('Privacy')}</Link><Link href="/policies/terms">{t('Terms')}</Link><Link href="/login">{t('Log in')}</Link>
           {settings.instagram && <a href={settings.instagram} rel="noopener" target="_blank">Instagram</a>}
         </nav>
       </div>
+      <Reveal>
+        <Image src="/img/avori/wordmark.png" alt={`${settings.brandName}: ${settings.tagline}`} width={698} height={173} className="foot-word" sizes="100vw" />
+      </Reveal>
       <div className="foot-base">
         <span>{settings.house}</span>
         <a href={`mailto:${settings.email}`}>{settings.email}</a>

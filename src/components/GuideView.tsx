@@ -17,7 +17,7 @@ export async function GuideView({ guide }: { guide: Guide }) {
           ))}
         </div>
       </div>
-      <Invite image="/img/model-necklace.jpg" title={t('Still have a question?')} text={t('See a stone in front of you and ask us anything.')} href="/contact" label={t('Write to us')} />
+      <Invite image="/img/avori/a0.jpg" title={t('Still have a question?')} text={t('See a stone in front of you and ask us anything.')} href="/contact" label={t('Write to us')} />
     </div>
   );
 }

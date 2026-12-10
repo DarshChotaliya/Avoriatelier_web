@@ -1,46 +1,90 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
-import { coverPoint, parseFocus } from '@/lib/cover';
+import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useAutoIndex, useInView } from '@/lib/hooks';
 import type { HeroSlide } from '@/lib/types';
-import { Star } from '../Icons';
+import { Icon, Star } from '../Icons';
 import { SparkleTrail } from '../Motion';
 import { useUI } from '../UIProvider';
 
 const SLIDE_MS = 6500;
+const pad = (n: number) => String(n).padStart(2, '0');
 
-function Glints({ slide }: { slide: HeroSlide }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [points, setPoints] = useState<{ x: number; y: number }[]>([]);
-  useEffect(() => {
-    const node = ref.current;
-    const { width, height } = slide.image;
-    if (!node || !width || !height || !slide.glints?.length) return;
-    const place = () => {
-      const small = window.matchMedia('(max-width: 900px)').matches;
-      const at = coverPoint({ w: node.clientWidth, h: node.clientHeight }, { w: width, h: height },
-        parseFocus(small ? slide.focusMobile : slide.focus), small ? slide.zoomMobile ?? 1 : 1);
-      setPoints(slide.glints!.map(([x, y]) => at(x, y)));
-    };
-    const observer = new ResizeObserver(place);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [slide]);
+// Exact zero-overlap polygon slices for the 5 letters in /img/logo-white.png (700x175).
+const LETTER_MASKS = [
+  'polygon(0 0, 16% 0, 27.4% 100%, 0 100%)',
+  'polygon(16% 0, 45.4% 0, 40.7% 26%, 38% 100%, 27.4% 100%)',
+  'polygon(45.4% 0, 67.6% 0, 67.6% 100%, 38% 100%, 40.7% 26%)',
+  'polygon(67.6% 0, 90.4% 0, 90.4% 100%, 67.6% 100%)',
+  'polygon(90.4% 0, 100% 0, 100% 100%, 90.4% 100%)',
+] as const;
+
+// Vector contours of the letter "R" matching /img/logo-white.png in a 700x175 coordinate box.
+const R_OUTER_PATH =
+  'M476 5 L546 5 C593 5 616 28 616 60 C616 89 595 109 560 114 C584 139 606 164 630 169 L592 169 C574 156 553 133 535 114 L517 114 L517 156 C517 166 523 168 537 168 L537 169 L476 169 L476 168 C490 168 496 166 496 156 L496 18 C496 8 490 6 476 6 Z';
+const R_COUNTER_PATH =
+  'M517 7 L546 7 C579 7 594 29 594 60 C594 91 577 112 544 112 L517 112 Z';
+const R_ZOOM_CX = 542;
+const R_ZOOM_CY = 86;
+
+// Plays on every fresh load/refresh; skips when returning to Home via in-app navigation.
+let playedInPage = false;
+
+function easeInOutExpo(t: number) {
+  if (t === 0 || t === 1) return t;
+  return t < 0.5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2;
+}
+
+// The photo is a pair, so each half is its own layer: it drops in and swings like a hung earring.
+function Piece({ slide, load, first }: { slide: HeroSlide; load: boolean; first: boolean }) {
+  const { url, alt, width = 1, height = 1 } = slide.image;
   return (
-    <div ref={ref} className="glints" aria-hidden="true">
-      {points.map((p, i) => (
-        <span key={i} style={{ left: p.x, top: p.y, width: [28, 18, 12][i % 3], height: [28, 18, 12][i % 3], animationDelay: `${(i * 0.47) % 2.6}s` }}><Star /></span>
+    <div className="piece" style={{ '--ar': width / height, '--shot': `url("${url}")` } as React.CSSProperties}>
+      {['l', 'r'].map((side) => (
+        <div key={side} className={`half is-${side}`}>
+          {load && <Image src={url} alt={side === 'l' ? alt : ''} fill sizes="(max-width: 900px) 100vw, 60vw" priority={first} draggable={false} />}
+          {slide.glints?.map(([x, y], i) => (x < 0.5) === (side === 'l') && (
+            <span key={i} className="glint" aria-hidden="true" style={{ left: `${x * 100}%`, top: `${y * 100}%`, '--s': `${[30, 20, 14][i % 3]}px`, animationDelay: `${1.4 + ((i * 0.53) % 2.8)}s` } as React.CSSProperties}><Star /></span>
+          ))}
+        </div>
       ))}
     </div>
   );
 }
 
+// Letters rise one after another; words stay whole so lines break between them.
+function Letters({ text }: { text: string }) {
+  let n = 0;
+  return (
+    <span className="hero-title" aria-label={text}>
+      {text.split(' ').map((word, w) => (
+        <Fragment key={w}>
+          {w > 0 && ' '}
+          <span className="hero-word" aria-hidden="true">
+            {[...word].map((c) => <span key={n} style={{ '--n': n++ } as React.CSSProperties}>{c}</span>)}
+          </span>
+        </Fragment>
+      ))}
+    </span>
+  );
+}
+
 export function Hero({ slides }: { slides: HeroSlide[] }) {
-  const { t } = useUI();
-  const [ref, inView] = useInView<HTMLElement>();
-  const [index, go] = useAutoIndex(slides.length, SLIDE_MS, inView);
+  const { settings, t } = useUI();
+  const maskId = useId().replace(/:/g, '');
+  const [heroRef, inView] = useInView<HTMLElement>();
+  const wordRef = useRef<HTMLDivElement>(null);
+  const maskZoomRef = useRef<SVGGElement>(null);
+  const maskCounterRef = useRef<SVGPathElement>(null);
+  const outlineZoomRef = useRef<SVGGElement>(null);
+  const outlineRef = useRef<SVGPathElement>(null);
+  const goldOutlineRef = useRef<SVGPathElement>(null);
+
+  const [phase, setPhase] = useState<'intro' | 'opening' | 'done'>(() => (playedInPage ? 'done' : 'intro'));
+  const [heroRevealed, setHeroRevealed] = useState(() => playedInPage);
+  const [box, setBox] = useState({ left: 0, top: 0, scale: 0.62 });
+  const [index, go] = useAutoIndex(slides.length, SLIDE_MS, inView && phase === 'done');
   // Only the first photo is loaded with the page; the others follow once it is shown.
   const [ready, setReady] = useState(false);
   const startX = useRef<number | null>(null);
@@ -50,47 +94,277 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
     return () => window.clearTimeout(timer);
   }, []);
 
+  const measureBox = useCallback(() => {
+    const word = wordRef.current;
+    if (!word) return;
+    const rect = word.getBoundingClientRect();
+    setBox({ left: rect.left, top: rect.top, scale: rect.width / 700 });
+  }, []);
+
+  const startOpening = useCallback(() => {
+    measureBox();
+    playedInPage = true;
+    setPhase((cur) => (cur === 'intro' ? 'opening' : cur));
+  }, [measureBox]);
+
+  useEffect(() => {
+    if (phase === 'done') return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      playedInPage = true;
+      setHeroRevealed(true);
+      setPhase('done');
+      return;
+    }
+
+    document.documentElement.classList.add('locked');
+    if (phase === 'intro') {
+      document.documentElement.classList.add('intro-active');
+      measureBox();
+    } else {
+      document.documentElement.classList.remove('intro-active');
+    }
+
+    const onKey = (e: KeyboardEvent) => {
+      if (phase === 'intro' && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) startOpening();
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', measureBox);
+
+    let timer: number | undefined;
+    let raf = 0;
+
+    if (phase === 'intro') {
+      timer = window.setTimeout(startOpening, 1280);
+    } else if (phase === 'opening') {
+      const start = performance.now();
+      const duration = 1180;
+      let revealedMid = false;
+
+      const tick = (now: number) => {
+        const raw = Math.min(1, (now - start) / duration);
+        const p = easeInOutExpo(raw);
+        const s = Math.pow(72, p);
+        const tf = `translate(${R_ZOOM_CX}, ${R_ZOOM_CY}) scale(${s}) translate(${-R_ZOOM_CX}, ${-R_ZOOM_CY})`;
+
+        maskZoomRef.current?.setAttribute('transform', tf);
+        outlineZoomRef.current?.setAttribute('transform', tf);
+
+        if (maskCounterRef.current) {
+          const counterOp = Math.max(0, 1 - Math.max(0, (p - 0.14) / 0.34));
+          maskCounterRef.current.setAttribute('fill-opacity', counterOp.toFixed(3));
+        }
+        if (outlineRef.current) {
+          const strokeOp = Math.max(0, 1 - Math.max(0, (p - 0.1) / 0.4));
+          outlineRef.current.setAttribute('stroke-opacity', strokeOp.toFixed(3));
+        }
+        if (goldOutlineRef.current) {
+          const goldOp = Math.max(0, 1 - Math.max(0, (p - 0.15) / 0.45));
+          goldOutlineRef.current.setAttribute('stroke-opacity', (goldOp * 0.8).toFixed(3));
+        }
+        if (!revealedMid && p >= 0.48) {
+          revealedMid = true;
+          setHeroRevealed(true);
+        }
+
+        if (raw < 1) {
+          raf = window.requestAnimationFrame(tick);
+        } else {
+          setHeroRevealed(true);
+          setPhase('done');
+        }
+      };
+
+      raf = window.requestAnimationFrame(tick);
+    }
+
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', measureBox);
+      if (timer) window.clearTimeout(timer);
+      if (raf) window.cancelAnimationFrame(raf);
+      document.documentElement.classList.remove('locked', 'intro-active');
+    };
+  }, [phase, startOpening, measureBox]);
+
+  const onMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse' || phase !== 'done') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    e.currentTarget.style.setProperty('--mx', `${nx.toFixed(3)}`);
+    e.currentTarget.style.setProperty('--my', `${ny.toFixed(3)}`);
+  };
+
+  const resetMove = (e: React.PointerEvent<HTMLElement>) => {
+    e.currentTarget.style.setProperty('--mx', '0');
+    e.currentTarget.style.setProperty('--my', '0');
+  };
+
+  const activeSlide = slides[index] ?? slides[0];
+  const isAvori = settings.brandName.trim().toLowerCase() === 'avori';
+  const letters = settings.brandName.trim().toUpperCase().split('');
+  const baseTransform = `translate(${box.left}, ${box.top}) scale(${box.scale})`;
+
   return (
-    <section
-      ref={ref}
-      className="hero"
-      aria-roledescription="carousel"
-      aria-label="Featured collections"
-      onPointerDown={(e) => { startX.current = e.clientX; }}
-      onPointerUp={(e) => {
-        const dx = startX.current === null ? 0 : e.clientX - startX.current;
-        startX.current = null;
-        if (Math.abs(dx) > 60) go(index + (dx < 0 ? 1 : -1));
-      }}
-    >
-      {slides.map((slide, i) => (
-        <article key={slide.title} className={`slide ${slide.layout}${i === index ? ' is-active' : ''}`} inert={i !== index}>
-          <div
-            className="stage"
-            style={{ '--focus': slide.focus ?? '50% 50%', '--focus-m': slide.focusMobile ?? '50% 50%', '--zoom-m': slide.zoomMobile ?? 1 } as React.CSSProperties}
-          >
-            {(i === 0 || ready) && (
-              <Image src={slide.image.url} alt={slide.image.alt} fill sizes="100vw" priority={i === 0} draggable={false} />
+    <>
+      {phase !== 'done' && (
+        <div
+          className={`r-curtain${phase === 'opening' ? ' is-opening' : ''}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${settings.brandName} introduction`}
+          onClick={startOpening}
+        >
+          <svg className="r-curtain-svg" width="100%" height="100%" aria-hidden="true">
+            <defs>
+              <mask id={maskId}>
+                <rect width="100%" height="100%" fill="white" />
+                {phase === 'opening' && (
+                  <g transform={baseTransform}>
+                    <g ref={maskZoomRef}>
+                      <path d={R_OUTER_PATH} fill="black" />
+                      <path ref={maskCounterRef} d={R_COUNTER_PATH} fill="white" fillOpacity="1" />
+                    </g>
+                  </g>
+                )}
+              </mask>
+            </defs>
+            <rect width="100%" height="100%" fill="#022e27" mask={`url(#${maskId})`} />
+            {phase === 'opening' && (
+              <g transform={baseTransform}>
+                <g ref={outlineZoomRef}>
+                  <path
+                    ref={goldOutlineRef}
+                    d={R_OUTER_PATH}
+                    fill="none"
+                    stroke="#d2ba86"
+                    strokeWidth="5"
+                    vectorEffect="non-scaling-stroke"
+                    strokeOpacity="0.8"
+                  />
+                  <path
+                    ref={outlineRef}
+                    d={R_OUTER_PATH}
+                    fill="none"
+                    stroke="#ffffff"
+                    strokeWidth="1.5"
+                    vectorEffect="non-scaling-stroke"
+                    strokeOpacity="1"
+                  />
+                </g>
+              </g>
             )}
-            <Glints slide={slide} />
+          </svg>
+
+          <div className="r-curtain-stage">
+            <span className="r-curtain-star" aria-hidden="true"><Star /></span>
+            <div ref={wordRef} className="r-curtain-word" aria-hidden="true">
+              {isAvori ? (
+                LETTER_MASKS.map((mask, i) => (
+                  <span
+                    key={i}
+                    className={`r-curtain-slice${i === 3 ? ' is-r' : ''}${i < 3 ? ' is-left' : i > 3 ? ' is-right' : ''}`}
+                    style={{ '--mask': mask, '--delay': `${0.08 + i * 0.11}s` } as React.CSSProperties}
+                  >
+                    <img src="/img/logo-white.png" alt="" draggable={false} fetchPriority="high" />
+                  </span>
+                ))
+              ) : (
+                <div className="r-curtain-type">
+                  {letters.map((char, i) => (
+                    <span key={`${char}-${i}`} style={{ '--delay': `${0.08 + i * 0.11}s` } as React.CSSProperties}>
+                      {char === ' ' ? '\u00A0' : char}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+            <i className="r-curtain-rule" aria-hidden="true" />
+            {settings.tagline && <p className="r-curtain-tag">{settings.tagline}</p>}
           </div>
-          <div className="hero-copy">
-            <p className="eyebrow">{slide.eyebrow}</p>
-            {i === 0 ? <h1>{slide.title}</h1> : <h2>{slide.title}</h2>}
-            <p className="hero-sub">{slide.subtitle}</p>
-            <Link className="link" href={`/collections/${slide.collection}`}>{t('Discover {x}').replace('{x}', slide.eyebrow)}</Link>
+        </div>
+      )}
+
+      <section
+        ref={heroRef}
+        className={`hero${heroRevealed ? '' : ' is-waiting'}`}
+        aria-roledescription="carousel"
+        aria-label="Featured collections"
+        onPointerMove={onMove}
+        onPointerLeave={resetMove}
+        onPointerDown={(e) => { startX.current = e.clientX; }}
+        onPointerUp={(e) => {
+          if (phase !== 'done') return;
+          const dx = startX.current === null ? 0 : e.clientX - startX.current;
+          startX.current = null;
+          if (Math.abs(dx) > 60) go(index + (dx < 0 ? 1 : -1));
+        }}
+      >
+        <h1 className="sr-only">
+          {settings.brandName}{activeSlide ? ` — ${activeSlide.eyebrow}: ${activeSlide.title}` : ''}
+        </h1>
+
+        {isAvori && <img className="hero-ghost" src="/img/avori/wordmark-line.webp" alt="" aria-hidden="true" draggable={false} />}
+
+        <div className="hero-slides">
+          {slides.map((slide, i) => (
+            <article key={slide.title} className={`slide${i === index ? ' is-active' : ''}`} inert={i !== index}>
+              <div className="stage">
+                <Piece slide={slide} load={i === 0 || ready} first={i === 0} />
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="hero-center">
+          {activeSlide && (
+            <p className="hero-kicker" key={activeSlide.collection}>
+              <span>{activeSlide.eyebrow}</span>
+              <i aria-hidden="true" />
+              <Letters text={activeSlide.title} />
+            </p>
+          )}
+          <div className="hero-wordmark" aria-hidden="true">
+            {isAvori ? (
+              <img src="/img/logo-white.png" alt="" draggable={false} />
+            ) : (
+              <span>{settings.brandName.toUpperCase()}</span>
+            )}
           </div>
-        </article>
-      ))}
-      <SparkleTrail />
-      <div className="hero-tabs">
-        {slides.map((slide, i) => (
-          <button key={slide.title} className={i === index ? 'is-on' : ''} aria-current={i === index} onClick={() => go(i)}>
-            <span>{slide.eyebrow}</span>
-            <i><b key={`${i}-${index}-${inView}`} style={{ animationDuration: `${SLIDE_MS}ms` }} /></i>
-          </button>
-        ))}
-      </div>
-    </section>
+          {activeSlide && (
+            <div className="hero-actions">
+              <Link className="link hero-explore" href={`/collections/${activeSlide.collection}`}>
+                {t('Explore')} {activeSlide.eyebrow}
+              </Link>
+            </div>
+          )}
+        </div>
+
+        <div className="hero-dust" aria-hidden="true">
+          {Array.from({ length: 16 }, (_, i) => (
+            <i key={i} style={{ left: `${(i * 61 + 7) % 100}%`, '--s': `${3 + (i % 4)}px`, animationDuration: `${9 + (i % 5) * 2}s`, animationDelay: `-${(i * 1.7) % 11}s` } as React.CSSProperties} />
+          ))}
+        </div>
+        <SparkleTrail />
+        <div className="hero-bar">
+          <span className="hero-count" aria-hidden="true">
+            <b>{pad(index + 1)}</b> / {pad(slides.length)}
+          </span>
+          <div className="hero-tabs" aria-label="Choose collection">
+            {slides.map((slide, i) => (
+              <button key={slide.title} className={i === index ? 'is-on' : ''} aria-current={i === index} onClick={() => go(i)}>
+                <span>{slide.eyebrow}</span>
+                <i><b key={`${i}-${index}-${inView}-${heroRevealed}`} style={{ animationDuration: `${SLIDE_MS}ms` }} /></i>
+              </button>
+            ))}
+          </div>
+          <div className="hero-arrows">
+            <button type="button" aria-label="Previous slide" onClick={() => go(index - 1)}><Icon name="prev" size={16} /></button>
+            <button type="button" aria-label="Next slide" onClick={() => go(index + 1)}><Icon name="next" size={16} /></button>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

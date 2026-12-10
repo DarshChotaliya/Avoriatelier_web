@@ -20,7 +20,7 @@ export default async function Page() {
           <tbody>{guide.chart.map((row) => <tr key={row.size}><td>{row.size}</td><td>{row.diameter}</td><td>{row.circumference}</td></tr>)}</tbody>
         </table>
       </div>
-      <Invite image="/img/hands-rings.jpg" title={t('We measure with you')} text={t('Your size is confirmed at the viewing before a ring is made.')} href="/contact" label={t('Ask us')} />
+      <Invite image="/img/avori/a52.jpg" title={t('We measure with you')} text={t('Your size is confirmed at the viewing before a ring is made.')} href="/contact" label={t('Ask us')} />
     </div>
   );
 }

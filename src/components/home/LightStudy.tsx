@@ -32,7 +32,9 @@ export function LightStudy({ data }: { data: Home['light'] }) {
   }, []);
 
   const pointFor = useCallback((nx: number, ny: number) => {
-    const node = lens.current!;
+    // The resize observer can still fire after the lens has left the page.
+    const node = lens.current;
+    if (!node) return { x: 0, y: 0 };
     return coverPoint({ w: node.clientWidth, h: node.clientHeight }, { w: data.image.width ?? 1200, h: data.image.height ?? 800 }, FOCUS)(nx, ny);
   }, [data.image]);
 

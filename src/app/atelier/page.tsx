@@ -28,7 +28,7 @@ export default async function AtelierPage() {
       <Craft data={home.craft} />
       <SectionTitle eyebrow="What we hold to" title="Three plain promises to ourselves" />
       <Columns items={atelier.values} />
-      <Invite image="/img/bench.jpg" title="Come and see the bench" text="Viewings are by appointment." href="/contact" label="Arrange a visit" />
+      <Invite image="/img/avori/a7.jpg" title="Come and see the bench" text="Viewings are by appointment." href="/contact" label="Arrange a visit" />
     </div>
   );
 }

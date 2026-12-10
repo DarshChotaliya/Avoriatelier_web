@@ -1,64 +1,92 @@
 'use client';
 import Image from 'next/image';
-import { useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { price } from '@/lib/format';
 import type { Img, Product } from '@/lib/types';
+import { Icon } from './Icons';
 import { useUI } from './UIProvider';
 
-export function ProductView({ product, collectionName }: { product: Product; collectionName: string }) {
+export function ProductView({ product, collectionName, care }: { product: Product; collectionName: string; care: string }) {
   const { addToBag, open, saved, toggleSaved, bag, close, t } = useUI();
   const router = useRouter();
   const photos: Img[] = [product.image, ...(product.worn ? [product.worn] : []), ...product.gallery];
+  const slides = photos.length + (product.videoUrl ? 1 : 0);
   const [index, setIndex] = useState(0);
-  const video = product.videoUrl && index === photos.length;
+  const [tab, setTab] = useState<'description' | 'care' | null>('description');
+  const stack = useRef<HTMLDivElement>(null);
   const buyable = product.price != null && product.available;
+  const inBag = bag.some((l) => l.slug === product.slug);
+  const isSaved = saved.includes(product.slug);
+
+  // Each photo appears as it reaches the middle of the screen, and the dots follow it.
+  useEffect(() => {
+    const items = [...(stack.current?.children ?? [])];
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('in');
+        setIndex(items.indexOf(entry.target));
+      }
+    }, { threshold: 0.55 });
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
+  const go = (i: number) => stack.current?.children[i]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
 
   return (
-    <div className="product">
-      <div className="product-media">
-        <div className="product-stage"
-          onPointerMove={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            e.currentTarget.style.setProperty('--zx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
-            e.currentTarget.style.setProperty('--zy', `${((e.clientY - rect.top) / rect.height) * 100}%`);
-          }}>
-          {video
-            ? <video src={product.videoUrl!} controls autoPlay muted loop playsInline />
-            : <Image key={photos[index].url} src={photos[index].url} alt={photos[index].alt} fill priority sizes="(max-width: 900px) 100vw, 720px" />}
-        </div>
-        {(photos.length > 1 || product.videoUrl) && (
-          <div className="thumbs">
-            {photos.map((photo, i) => (
-              <button key={photo.url} className={i === index ? 'is-on' : ''} onClick={() => setIndex(i)} aria-label={`Photo ${i + 1}`}>
-                <Image src={photo.url} alt="" fill sizes="90px" />
-              </button>
+    <div className="pdp">
+      <div className="pdp-media">
+        {slides > 1 && (
+          <div className="pdp-dots">
+            {Array.from({ length: slides }, (_, i) => (
+              <button key={i} className={i === index ? 'is-on' : ''} onClick={() => go(i)} aria-label={`Photo ${i + 1}`} />
             ))}
-            {product.videoUrl && <button className={video ? 'is-on' : ''} onClick={() => setIndex(photos.length)}>Video</button>}
           </div>
         )}
+        <div className="pdp-stack" ref={stack}>
+          {photos.map((photo, i) => (
+            <figure key={photo.url} className={i === 0 ? 'in' : ''}>
+              <Image src={photo.url} alt={photo.alt} fill priority={i === 0} sizes="(max-width: 900px) 100vw, 50vw" />
+            </figure>
+          ))}
+          {product.videoUrl && <figure><video src={product.videoUrl} controls muted loop playsInline /></figure>}
+        </div>
       </div>
-      <div className="product-info">
-        <p className="eyebrow">{collectionName}</p>
-        <h1>{product.name}</h1>
-        <p className="muted">{product.material}</p>
-        <p className="product-price">{t(price(product.price))}</p>
-        {!product.available && <p className="error">{t('This piece has been sold. We can make one for you.')}</p>}
-        <p className="product-text">{product.description}</p>
-        <div className="product-actions">
+      <div className="pdp-side">
+        <span className="pdp-line" aria-hidden="true" style={{ height: `${100 / slides}%`, translate: `0 ${index * 100}%` }} />
+        <div className="pdp-info">
+          <Link className="pdp-kind" href={`/jewellery?type=${product.category}`}>{t(product.category)}</Link>
+          <h1>{product.name}</h1>
+          {collectionName && <p className="pdp-from">{collectionName}</p>}
+          <dl className="pdp-boxes">
+            {product.specs.map((spec) => <div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}
+          </dl>
+          {product.category === 'Rings' && <p className="pdp-size">{t('Not sure of your size?')} <Link href="/guides/ring-size">{t('Ring size guide')}</Link></p>}
+          {!product.available && <p className="error">{t('This piece has been sold. We can make one for you.')}</p>}
+          <div className="pdp-buy">
+            <button className="pdp-save" aria-pressed={isSaved} aria-label={t('Save the piece')} onClick={() => toggleSaved(product.slug)}>
+              <Icon name="heart" size={20} />
+            </button>
+            <button className="pdp-add" onClick={() => (buyable ? addToBag(product.slug) : open({ kind: 'booking', product: product.slug }))}>
+              <span>{!buyable ? t('Enquire') : inBag ? t('In your bag') : t('Add to bag')}</span>
+              <span>{t(price(product.price))}</span>
+            </button>
+          </div>
           {buyable && (
             <>
-              <button className="btn solid" onClick={() => addToBag(product.slug)}>{bag.some((l) => l.slug === product.slug) ? t('In your bag') : t('Add to bag')}</button>
               <button className="btn" onClick={() => { addToBag(product.slug); close(); router.push('/checkout'); }}>{t('Buy now')}</button>
+              <button className="link" onClick={() => open({ kind: 'booking', product: product.slug })}>{t('Book a viewing of this piece')}</button>
             </>
           )}
-          <button className={buyable ? 'link' : 'btn solid'} onClick={() => open({ kind: 'booking', product: product.slug })}>
-            {buyable ? t('Book a viewing of this piece') : t('Enquire about this piece')}
-          </button>
-          <button className="link" onClick={() => toggleSaved(product.slug)}>{saved.includes(product.slug) ? t('Saved') : t('Save the piece')}</button>
+          <div className="pdp-tabs">
+            <button aria-pressed={tab === 'description'} onClick={() => setTab('description')}>{t('Description')}</button>
+            <button aria-pressed={tab === 'care'} onClick={() => setTab('care')}>{t('Care instructions')}</button>
+          </div>
+          <p className="pdp-text">{tab === 'care' ? care : product.description}</p>
         </div>
-        <h2>{t('Particulars')}</h2>
-        <dl>{product.specs.map((s) => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
       </div>
     </div>
   );

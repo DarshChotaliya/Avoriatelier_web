@@ -23,7 +23,7 @@ export default async function Page() {
       })}
       <SectionTitle eyebrow={t('By the moment')} title={t('Ideas to start from')} />
       <Columns items={page.moments} />
-      <Invite image="/img/hand-bracelet.jpg" title={t('Not sure?')} text={t('Tell us who it is for and we will suggest a few pieces.')} href="/contact" label={t('Ask for ideas')} />
+      <Invite image="/img/avori/a62.jpg" title={t('Not sure?')} text={t('Tell us who it is for and we will suggest a few pieces.')} href="/contact" label={t('Ask for ideas')} />
     </div>
   );
 }

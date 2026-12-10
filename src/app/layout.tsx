@@ -7,6 +7,7 @@ import '@fontsource/jost/300.css';
 import '@fontsource/jost/400.css';
 import '@fontsource/jost/500.css';
 import './globals.css';
+import './shop.css';
 import { Drawers } from '@/components/Drawers';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     title: { default: title, template: `%s · ${settings.brandName}` },
     description,
-    openGraph: { siteName: settings.brandName, type: 'website', title, description, images: ['/img/model-necklace.jpg'] },
+    openGraph: { siteName: settings.brandName, type: 'website', title, description, images: ['/img/avori/a0.jpg'] },
     twitter: { card: 'summary_large_image' },
   };
 }
@@ -38,7 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     slogan: settings.tagline,
     url: SITE_URL,
     logo: `${SITE_URL}/img/logo-green.png`,
-    image: `${SITE_URL}/img/model-necklace.jpg`,
+    image: `${SITE_URL}/img/avori/a0.jpg`,
     email: settings.email,
     ...(settings.phone && { telephone: settings.phone }),
     ...(settings.address && { address: settings.address }),
@@ -47,7 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={lang}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business).replace(/</g, '\\u003c') }} />
-        <noscript><style>{'.reveal,.words i,.card,.rail-card,.sig-card>*,.craft-steps li,.stack-card,.lens,.ring-card{opacity:1!important;transform:none!important;clip-path:none!important;scale:1!important}.sig-models,.craft-media,.editorial-main>div,.viewing figure>div{clip-path:none!important}'}</style></noscript>
+        <noscript><style>{'.r-curtain{display:none!important}.reveal,.words i,.card,.rail-card,.sig-card>*,.craft-steps li,.stack-card,.lens,.ring-card,.hero-kicker,.hero-wordmark,.hero-actions,.hero-bar{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;scale:1!important}.sig-models,.craft-media,.editorial-main>div,.viewing figure>div{clip-path:none!important}'}</style></noscript>
         <UIProvider lang={lang} products={products} collections={collections} settings={settings}>
           {settings.announcement && <p className="announce">{settings.announcement}</p>}
           <Header />

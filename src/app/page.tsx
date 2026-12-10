@@ -10,7 +10,6 @@ import { Services } from '@/components/home/Services';
 import { Signature } from '@/components/home/Signature';
 import { Viewing } from '@/components/home/Viewing';
 import { Words } from '@/components/Motion';
-import { Newsletter } from '@/components/Newsletter';
 import { PieceGrid } from '@/components/PieceGrid';
 import { getLocalSite, getT } from '@/lib/i18n-server';
 
@@ -34,7 +33,6 @@ export default async function HomePage() {
       <Viewing data={home.viewing} />
       <Journal data={home.journal} />
       <Services items={home.services} />
-      <Newsletter />
     </>
   );
 }

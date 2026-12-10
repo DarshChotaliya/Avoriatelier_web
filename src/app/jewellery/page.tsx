@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import { PieceGrid } from '@/components/PieceGrid';
+import Image from 'next/image';
+import { Catalogue } from '@/components/Catalogue';
 import { getLocalSite, getT } from '@/lib/i18n-server';
 
 export const metadata: Metadata = {
   title: 'Jewellery',
-  description: 'Rings, earrings, necklaces and bracelets in diamonds, emerald and gold.',
+  description: 'Rings, earrings, necklaces and bracelets from Avori.',
   alternates: { canonical: '/jewellery' },
 };
 
@@ -13,9 +14,20 @@ export default async function JewelleryPage({ searchParams }: { searchParams: Pr
   const { products } = await getLocalSite();
   const t = await getT();
   return (
-    <section className="page pieces">
-      <header className="center"><p className="eyebrow">{t('All pieces')}</p><h1>{t('Jewellery')}</h1></header>
-      <PieceGrid key={type ?? 'All'} products={products} initialType={type} />
-    </section>
+    <div className="shop">
+      <div className="shop-loader" aria-hidden="true">
+        <Image src="/img/logo-white.png" alt="" width={260} height={65} priority />
+      </div>
+      <header className="shop-banner">
+        <Image src="/img/avori/a114.jpg" alt="" fill priority sizes="100vw" />
+        <div>
+          <h1 aria-label={t(type ?? 'Jewellery')}>
+            {[...t(type ?? 'Jewellery')].map((c, i) => <span key={i} aria-hidden="true" style={{ '--n': i } as React.CSSProperties}>{c}</span>)}
+          </h1>
+          <p>{t('Rings, earrings, necklaces and bracelets.')}</p>
+        </div>
+      </header>
+      <Catalogue key={type ?? 'All'} products={products} initialType={type} />
+    </div>
   );
 }

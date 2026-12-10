@@ -32,6 +32,7 @@ export default async function ProductPage({ params }: Params) {
   const collection = site.collections.find((c) => c.slug === product.collection);
   const related = site.products.filter((p) => p.slug !== product.slug && (p.collection === product.collection || p.category === product.category)).slice(0, 4);
   const absolute = (url: string) => (url.startsWith('http') ? url : `${SITE_URL}${url}`);
+  const care = site.pages.careGuide.sections.slice(0, 2).map((s) => s.text).join(' ');
   const data = [
     {
       '@context': 'https://schema.org', '@type': 'Product', name: product.name, description: product.description,
@@ -52,13 +53,12 @@ export default async function ProductPage({ params }: Params) {
     },
   ];
   return (
-    <div className="page">
+    <div className="page page-pdp">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
-      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/jewellery">Jewellery</Link><span>/</span><span>{product.name}</span></nav>
-      <ProductView key={product.slug} product={product} collectionName={collection?.name ?? ''} />
+      <ProductView key={product.slug} product={product} collectionName={collection?.name ?? ''} care={care} />
       <div className="product-more">
         <Questions items={[
-          { q: 'Care for this piece', a: site.pages.careGuide.sections.slice(0, 2).map((s) => s.text).join(' ') },
+          { q: 'Care for this piece', a: care },
           { q: 'Shipping and returns', a: site.pages.policies.filter((p) => p.slug === 'shipping' || p.slug === 'returns').flatMap((p) => p.body).join(' ') },
           { q: 'See it before you buy', a: 'Book a private viewing and ask for this piece. There is no obligation to buy.' },
           ...(product.category === 'Rings' ? [{ q: 'Finding your ring size', a: `${site.pages.ringSize.intro} The full table is in the ring size guide.` }] : []),
