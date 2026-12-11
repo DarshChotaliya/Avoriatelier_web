@@ -30,7 +30,7 @@ export async function Footer({ settings }: { settings: Settings }) {
         </nav>
       </div>
       <Reveal>
-        <Image src="/img/avori/wordmark.png" alt={`${settings.brandName}: ${settings.tagline}`} width={698} height={173} className="foot-word" sizes="100vw" />
+        <Image src="/img/avori/wordmark-hd.png" alt={`${settings.brandName}: ${settings.tagline}`} width={2785} height={686} className="foot-word" sizes="100vw" />
       </Reveal>
       <div className="foot-base">
         <span>{settings.house}</span>

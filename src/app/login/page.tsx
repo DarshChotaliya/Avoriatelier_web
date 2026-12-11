@@ -10,7 +10,7 @@ export default function LoginPage() {
       <LoginForm />
       <div className="login-photo">
         <Image src="/img/avori/a60.jpg" alt="Wave cuff worn on the wrist" fill priority sizes="(max-width: 900px) 100vw, 50vw" />
-        <Image src="/img/avori/wordmark.png" alt="" width={698} height={173} className="login-word" />
+        <Image src="/img/avori/wordmark-hd.png" alt="" width={2785} height={686} className="login-word" />
       </div>
     </div>
   );

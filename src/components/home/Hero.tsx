@@ -20,13 +20,20 @@ const LETTER_MASKS = [
   'polygon(90.4% 0, 100% 0, 100% 100%, 90.4% 100%)',
 ] as const;
 
-// Vector contours of the letter "R" matching /img/logo-white.png in a 700x175 coordinate box.
-const R_OUTER_PATH =
-  'M476 5 L546 5 C593 5 616 28 616 60 C616 89 595 109 560 114 C584 139 606 164 630 169 L592 169 C574 156 553 133 535 114 L517 114 L517 156 C517 166 523 168 537 168 L537 169 L476 169 L476 168 C490 168 496 166 496 156 L496 18 C496 8 490 6 476 6 Z';
-const R_COUNTER_PATH =
-  'M517 7 L546 7 C579 7 594 29 594 60 C594 91 577 112 544 112 L517 112 Z';
-const R_ZOOM_CX = 542;
-const R_ZOOM_CY = 86;
+// The opening: the site shows through the whole wordmark, which then grows until the hole of the O fills the screen.
+// Both pictures share the 700x175 box of /img/logo-white.png.
+const INTRO_LETTERS = '/img/avori/hd-letters.png';
+const INTRO_O = '/img/avori/hd-o.png';
+const INTRO_WHITE = '/img/avori/hd-white.png';
+const INTRO_EDGE = '/img/avori/hd-edge.png';
+// Plays inside the letters, then fills the screen and runs to its end.
+// It starts where the face is already in view, which also keeps the opening short.
+const INTRO_VIDEO = '/video/intro-rings.mp4#t=3.5';
+// Only in case the video stalls and never reports its end.
+const FILM_MAX_MS = 16000;
+const O_CX = 384.9;
+const O_CY = 87.6;
+const O_HALF = 56.6;
 
 // Plays on every fresh load/refresh; skips when returning to Home via in-app navigation.
 let playedInPage = false;
@@ -75,22 +82,42 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
   const maskId = useId().replace(/:/g, '');
   const [heroRef, inView] = useInView<HTMLElement>();
   const wordRef = useRef<HTMLDivElement>(null);
-  const maskZoomRef = useRef<SVGGElement>(null);
-  const maskCounterRef = useRef<SVGPathElement>(null);
-  const outlineZoomRef = useRef<SVGGElement>(null);
-  const outlineRef = useRef<SVGPathElement>(null);
-  const goldOutlineRef = useRef<SVGPathElement>(null);
+  const zoomRef = useRef<SVGGElement>(null);
+  const zoomWhiteRef = useRef<SVGGElement>(null);
+  const holeRef = useRef<SVGImageElement>(null);
+  const whiteRef = useRef<SVGImageElement>(null);
+  const curtainRef = useRef<SVGSVGElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const edgeRef = useRef<SVGImageElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [written, setWritten] = useState(false);
+  const [leaving, setLeaving] = useState(false);
 
-  const [phase, setPhase] = useState<'intro' | 'opening' | 'done'>(() => (playedInPage ? 'done' : 'intro'));
+  const [phase, setPhase] = useState<'intro' | 'opening' | 'film' | 'done'>(() => (playedInPage ? 'done' : 'intro'));
   const [heroRevealed, setHeroRevealed] = useState(() => playedInPage);
   const [box, setBox] = useState({ left: 0, top: 0, scale: 0.62 });
   const [index, go] = useAutoIndex(slides.length, SLIDE_MS, inView && phase === 'done');
   // Only the first photo is loaded with the page; the others follow once it is shown.
   const [ready, setReady] = useState(false);
   const startX = useRef<number | null>(null);
+  // The video takes over once all the letters are in. Without it the letters simply stay white.
+  const inside = playing && written;
 
   useEffect(() => {
     const timer = window.setTimeout(() => setReady(true), 900);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // The mask pictures must be ready before the opening starts.
+  useEffect(() => {
+    if (playedInPage) return;
+    for (const src of [INTRO_LETTERS, INTRO_O, INTRO_WHITE, INTRO_EDGE, ...[0, 1, 2, 3, 4].map((i) => `/img/avori/letter-${i}.png`)]) new window.Image().src = src;
+    const video = videoRef.current;
+    if (video) {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+    const timer = window.setTimeout(() => setWritten(true), 1000);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -117,6 +144,20 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
       return;
     }
 
+    if (phase === 'film') {
+      // The whole video, to its end, then it gives way to the site.
+      document.documentElement.classList.add('locked');
+      const finish = () => setLeaving(true);
+      const onSkip = (e: KeyboardEvent) => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(); };
+      window.addEventListener('keydown', onSkip);
+      const wait = window.setTimeout(finish, FILM_MAX_MS);
+      return () => {
+        window.clearTimeout(wait);
+        window.removeEventListener('keydown', onSkip);
+        document.documentElement.classList.remove('locked');
+      };
+    }
+
     document.documentElement.classList.add('locked');
     if (phase === 'intro') {
       document.documentElement.classList.add('intro-active');
@@ -135,34 +176,31 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
     let raf = 0;
 
     if (phase === 'intro') {
-      timer = window.setTimeout(startOpening, 1280);
+      // With the video ready the letters open straight onto it.
+      timer = window.setTimeout(startOpening, inside ? 150 : 2600);
     } else if (phase === 'opening') {
       const start = performance.now();
-      const duration = 1180;
+      const duration = inside ? 1100 : 1700;
+      // Far enough that the hole of the O covers the whole screen.
+      const scale = (wordRef.current?.getBoundingClientRect().width ?? 460) / 700;
+      const full = Math.max(8, (Math.hypot(window.innerWidth, window.innerHeight) * 0.62) / (O_HALF * scale));
       let revealedMid = false;
 
       const tick = (now: number) => {
         const raw = Math.min(1, (now - start) / duration);
         const p = easeInOutExpo(raw);
-        const s = Math.pow(72, p);
-        const tf = `translate(${R_ZOOM_CX}, ${R_ZOOM_CY}) scale(${s}) translate(${-R_ZOOM_CX}, ${-R_ZOOM_CY})`;
-
-        maskZoomRef.current?.setAttribute('transform', tf);
-        outlineZoomRef.current?.setAttribute('transform', tf);
-
-        if (maskCounterRef.current) {
-          const counterOp = Math.max(0, 1 - Math.max(0, (p - 0.14) / 0.34));
-          maskCounterRef.current.setAttribute('fill-opacity', counterOp.toFixed(3));
-        }
-        if (outlineRef.current) {
-          const strokeOp = Math.max(0, 1 - Math.max(0, (p - 0.1) / 0.4));
-          outlineRef.current.setAttribute('stroke-opacity', strokeOp.toFixed(3));
-        }
-        if (goldOutlineRef.current) {
-          const goldOp = Math.max(0, 1 - Math.max(0, (p - 0.15) / 0.45));
-          goldOutlineRef.current.setAttribute('stroke-opacity', (goldOp * 0.8).toFixed(3));
-        }
-        if (!revealedMid && p >= 0.48) {
+        const s = Math.pow(full, p);
+        const zoom = `translate(${O_CX}, ${O_CY}) scale(${s}) translate(${-O_CX}, ${-O_CY})`;
+        zoomRef.current?.setAttribute('transform', zoom);
+        zoomWhiteRef.current?.setAttribute('transform', zoom);
+        // The white wordmark grows, thins to let the site through it, then the hole of the O opens.
+        // With the video inside, the gold edge shows the growth and the hole of the O opens onto the whole video.
+        const fade = Math.min(1, Math.max(0, 1 - (p - 0.12) / 0.72));
+        whiteRef.current?.setAttribute('opacity', (inside ? 0 : fade).toFixed(3));
+        edgeRef.current?.setAttribute('opacity', (inside ? fade : 0).toFixed(3));
+        holeRef.current?.setAttribute('opacity', Math.min(1, Math.max(0, (p - 0.3) / 0.45)).toFixed(3));
+        curtainRef.current?.style.setProperty('opacity', Math.min(1, (1 - raw) / 0.08).toFixed(3));
+        if (!inside && !revealedMid && p >= 0.2) {
           revealedMid = true;
           setHeroRevealed(true);
         }
@@ -170,8 +208,11 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
         if (raw < 1) {
           raf = window.requestAnimationFrame(tick);
         } else {
-          setHeroRevealed(true);
-          setPhase('done');
+          if (inside) setPhase('film');
+          else {
+            setHeroRevealed(true);
+            setPhase('done');
+          }
         }
       };
 
@@ -185,7 +226,18 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
       if (raf) window.cancelAnimationFrame(raf);
       document.documentElement.classList.remove('locked', 'intro-active');
     };
-  }, [phase, startOpening, measureBox]);
+  }, [phase, inside, startOpening, measureBox]);
+
+  // The name is spelled over the video a letter at a time, then each part lifts to show the site underneath.
+  useEffect(() => {
+    if (!leaving) return;
+    const open = window.setTimeout(() => setHeroRevealed(true), 2350);
+    const end = window.setTimeout(() => setPhase('done'), 3750);
+    return () => {
+      window.clearTimeout(open);
+      window.clearTimeout(end);
+    };
+  }, [leaving]);
 
   const onMove = (e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType !== 'mouse' || phase !== 'done') return;
@@ -210,52 +262,68 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
     <>
       {phase !== 'done' && (
         <div
-          className={`r-curtain${phase === 'opening' ? ' is-opening' : ''}`}
+          className={`r-curtain${phase === 'opening' ? ' is-opening' : ''}${inside ? ' has-video' : ''}${phase === 'film' ? ' is-film' : ''}${leaving ? ' is-leaving' : ''}`}
           role="dialog"
           aria-modal="true"
           aria-label={`${settings.brandName} introduction`}
-          onClick={startOpening}
+          onClick={phase === 'film' ? () => setLeaving(true) : startOpening}
         >
-          <svg className="r-curtain-svg" width="100%" height="100%" aria-hidden="true">
+          {isAvori && (
+            <video
+              ref={videoRef}
+              className="r-curtain-video"
+              src={INTRO_VIDEO}
+              muted
+              loop={phase !== 'film'}
+              onEnded={() => setLeaving(true)}
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+              onPlaying={() => setPlaying(true)}
+              style={{ visibility: inside ? 'visible' : 'hidden' }}
+            />
+          )}
+          <svg ref={curtainRef} className="r-curtain-svg" width="100%" height="100%" aria-hidden="true">
             <defs>
               <mask id={maskId}>
                 <rect width="100%" height="100%" fill="white" />
-                {phase === 'opening' && (
+                {(inside || phase === 'opening') && isAvori && (
                   <g transform={baseTransform}>
-                    <g ref={maskZoomRef}>
-                      <path d={R_OUTER_PATH} fill="black" />
-                      <path ref={maskCounterRef} d={R_COUNTER_PATH} fill="white" fillOpacity="1" />
+                    <g ref={zoomRef}>
+                      <image href={INTRO_LETTERS} width="700" height="175" />
+                      <image ref={holeRef} href={INTRO_O} width="700" height="175" opacity="0" />
                     </g>
                   </g>
                 )}
               </mask>
             </defs>
             <rect width="100%" height="100%" fill="#022e27" mask={`url(#${maskId})`} />
-            {phase === 'opening' && (
+            {(inside || phase === 'opening') && isAvori && (
               <g transform={baseTransform}>
-                <g ref={outlineZoomRef}>
-                  <path
-                    ref={goldOutlineRef}
-                    d={R_OUTER_PATH}
-                    fill="none"
-                    stroke="#d2ba86"
-                    strokeWidth="5"
-                    vectorEffect="non-scaling-stroke"
-                    strokeOpacity="0.8"
-                  />
-                  <path
-                    ref={outlineRef}
-                    d={R_OUTER_PATH}
-                    fill="none"
-                    stroke="#ffffff"
-                    strokeWidth="1.5"
-                    vectorEffect="non-scaling-stroke"
-                    strokeOpacity="1"
-                  />
+                <g ref={zoomWhiteRef}>
+                  <image ref={whiteRef} href={INTRO_WHITE} width="700" height="175" opacity={inside ? 0 : 1} />
+                  <image ref={edgeRef} href={INTRO_EDGE} width="700" height="175" opacity={inside ? 1 : 0} />
                 </g>
               </g>
             )}
           </svg>
+
+          {phase === 'film' && (
+            <div className="r-curtain-caption">
+              {settings.tagline && <p>{settings.tagline}</p>}
+              <button type="button">{t('Skip')}</button>
+            </div>
+          )}
+
+          {leaving && (
+            <div className="r-curtain-spell" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <span key={i} style={{ '--n': i } as React.CSSProperties}>
+                  {isAvori && <img src={`/img/avori/letter-${i}.png`} alt="" draggable={false} />}
+                </span>
+              ))}
+            </div>
+          )}
 
           <div className="r-curtain-stage">
             <span className="r-curtain-star" aria-hidden="true"><Star /></span>
@@ -264,10 +332,10 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
                 LETTER_MASKS.map((mask, i) => (
                   <span
                     key={i}
-                    className={`r-curtain-slice${i === 3 ? ' is-r' : ''}${i < 3 ? ' is-left' : i > 3 ? ' is-right' : ''}`}
+                    className="r-curtain-slice"
                     style={{ '--mask': mask, '--delay': `${0.08 + i * 0.11}s` } as React.CSSProperties}
                   >
-                    <img src="/img/logo-white.png" alt="" draggable={false} fetchPriority="high" />
+                    <img src={INTRO_WHITE} alt="" draggable={false} fetchPriority="high" />
                   </span>
                 ))
               ) : (
@@ -305,7 +373,7 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
           {settings.brandName}{activeSlide ? ` — ${activeSlide.eyebrow}: ${activeSlide.title}` : ''}
         </h1>
 
-        {isAvori && <img className="hero-ghost" src="/img/avori/wordmark-line.webp" alt="" aria-hidden="true" draggable={false} />}
+        {isAvori && <img className="hero-ghost" src="/img/avori/wordmark-line-hd.png" alt="" aria-hidden="true" draggable={false} />}
 
         <div className="hero-slides">
           {slides.map((slide, i) => (

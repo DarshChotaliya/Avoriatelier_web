@@ -353,6 +353,33 @@
   .creations .rail-card span, .creations:not(.seen) .rail-card span { clip-path: none; transition: none; }
 }
 
+/* Opening: the drawn copy of the wordmark takes over from the letters at once. */
+.r-curtain.is-opening .r-curtain-slice, .r-curtain.is-opening .r-curtain-slice.is-left, .r-curtain.is-opening .r-curtain-slice.is-right { opacity: 0; transform: none; transition: none; }
+.r-curtain.is-opening .r-curtain-star, .r-curtain.is-opening .r-curtain-rule, .r-curtain.is-opening .r-curtain-tag { opacity: 0; animation: none; }
+
+/* The video behind the letter-shaped windows of the opening. */
+.r-curtain-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.45) contrast(1.05); pointer-events: none; transition: filter .9s; }
+/* After the letters have opened: the video alone, with the house line at the foot of it. */
+.r-curtain.is-film { pointer-events: auto; }
+/* Leaving: five green bands rise one by one, each bringing its letter, then lift off the home page. */
+.r-curtain.is-leaving { pointer-events: none; }
+.r-curtain.is-leaving .r-curtain-video, .r-curtain.is-leaving .r-curtain-svg, .r-curtain.is-leaving .r-curtain-stage, .r-curtain.is-leaving .r-curtain-caption { animation: curtain-away 0s 1.9s forwards; }
+.r-curtain-spell { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); }
+.r-curtain-spell span { display: grid; place-items: center; overflow: hidden; margin-right: -1px; background: var(--green-d); border-inline-start: 1px solid rgb(210 186 134 / .4);
+  animation: spell-rise .6s calc(var(--n) * .28s) var(--ease-curtain) both, spell-lift .85s calc(2.3s + var(--n) * .13s) var(--ease-curtain) forwards; }
+.r-curtain-spell img { height: min(36vh, 14.5vw); width: auto; max-width: none; animation: spell-letter .7s calc(.3s + var(--n) * .28s) var(--ease) both; }
+@keyframes curtain-away { to { visibility: hidden; } }
+@keyframes spell-rise { from { transform: translateY(101%); } to { transform: none; } }
+@keyframes spell-lift { to { transform: translateY(-101%); } }
+@keyframes spell-letter { from { opacity: 0; transform: translateY(60%) scale(.7); filter: blur(10px); } }
+.r-curtain.is-film .r-curtain-video { filter: none; }
+.r-curtain.is-film .r-curtain-svg, .r-curtain.is-film .r-curtain-stage { visibility: hidden; }
+.r-curtain-caption { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 90px 20px 34px; background: linear-gradient(transparent, rgb(1 25 20 / .8)); color: #fff; animation: shop-rise 1s var(--ease) both; }
+.r-curtain-caption p { font: 300 clamp(22px, 3.2vw, 40px)/1.3 var(--serif); letter-spacing: .24em; text-transform: uppercase; text-align: center; }
+.r-curtain-caption button { color: #fff; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 6px; opacity: .8; }
+.r-curtain .r-curtain-word { width: min(980px, 90vw); transition: opacity .8s; }
+.r-curtain.has-video .r-curtain-word { opacity: 0; }
+
 /* Home hero: one piece at a time, large, on deep green. The photos are cut out of their black backdrop. */
 .hero { background: radial-gradient(70% 85% at 68% 46%, var(--green) 0%, var(--green-d) 72%); }
 .hero .slide { background: transparent; }
