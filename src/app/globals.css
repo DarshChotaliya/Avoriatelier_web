@@ -822,7 +822,7 @@ main {
 }
 
 .r-curtain-tag {
-  font-size: 11px;
+  font-size: clamp(14px, 1.5vw, 22px);
   font-weight: 400;
   letter-spacing: .34em;
   text-transform: uppercase;

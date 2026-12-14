@@ -27,7 +27,7 @@ export type Collection = { slug: string; name: string; kind: string; line: strin
 
 export type HeroSlide = {
   eyebrow: string; title: string; subtitle: string; collection: string; layout: 'left' | 'right' | 'bottom';
-  image: Img; focus?: string; focusMobile?: string; zoomMobile?: number; glints?: [number, number][];
+  image: Img; focus?: string; focusMobile?: string; zoomMobile?: number; glints?: [number, number][]; pair?: boolean;
 };
 
 export type Home = {

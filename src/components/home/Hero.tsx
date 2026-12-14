@@ -49,10 +49,10 @@ function Piece({ slide, load, first }: { slide: HeroSlide; load: boolean; first:
   const { url, alt, width = 1, height = 1 } = slide.image;
   return (
     <div className="piece" style={{ '--ar': width / height, '--shot': `url("${url}")` } as React.CSSProperties}>
-      {['l', 'r'].map((side) => (
+      {(slide.pair ? ['l', 'r'] : ['w']).map((side) => (
         <div key={side} className={`half is-${side}`}>
           {load && <Image src={url} alt={side === 'l' ? alt : ''} fill sizes="(max-width: 900px) 100vw, 60vw" priority={first} draggable={false} />}
-          {slide.glints?.map(([x, y], i) => (x < 0.5) === (side === 'l') && (
+          {slide.glints?.map(([x, y], i) => (side === 'w' || (x < 0.5) === (side === 'l')) && (
             <span key={i} className="glint" aria-hidden="true" style={{ left: `${x * 100}%`, top: `${y * 100}%`, '--s': `${[30, 20, 14][i % 3]}px`, animationDelay: `${1.4 + ((i * 0.53) % 2.8)}s` } as React.CSSProperties}><Star /></span>
           ))}
         </div>
@@ -329,7 +329,6 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
           )}
 
           <div className="r-curtain-stage">
-            <span className="r-curtain-star" aria-hidden="true"><Star /></span>
             <div ref={wordRef} className="r-curtain-word" aria-hidden="true">
               {isAvori ? (
                 LETTER_MASKS.map((mask, i) => (
@@ -351,7 +350,6 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
                 </div>
               )}
             </div>
-            <i className="r-curtain-rule" aria-hidden="true" />
             {settings.tagline && <p className="r-curtain-tag">{settings.tagline}</p>}
           </div>
         </div>

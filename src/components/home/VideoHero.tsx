@@ -64,11 +64,9 @@ export function VideoHero() {
       </div>
       <div className="vhero-shade" aria-hidden="true" />
       <div className="vhero-logo">
-        <div className="vhero-x"><svg className="vhero-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.8 6.600 4.700 10.500 12 12-7.300 1.500-11.200 5.400-12 12-.8-6.600-4.700-10.500-12-12C7.300 10.500 11.200 6.600 12 0z" /></svg></div>
         <div className="vhero-wordbox" ref={box}>
           <Image className="vhero-word" src="/img/avori/wordmark-hd.png" alt="Avori" width={1200} height={445} priority sizes="(max-width: 900px) 80vw, 720px" />
         </div>
-        <div className="vhero-x vhero-under"><i aria-hidden="true" /><p>Crafted to endure</p></div>
       </div>
     </section>
   );

@@ -19,8 +19,8 @@ export default async function HomePage() {
   return (
     <>
       <VideoHero />
-      <Statement data={home.statement} />
       <Hero slides={home.hero} />
+      <Statement data={home.statement} />
       <Marquee words={home.promises} />
       <Signature items={home.signature} />
       <Promenade collections={collections} />
