@@ -2,6 +2,7 @@ import { Craft } from '@/components/home/Craft';
 import { Creations } from '@/components/home/Creations';
 import { Editorial } from '@/components/home/Editorial';
 import { Hero } from '@/components/home/Hero';
+import { VideoHero } from '@/components/home/VideoHero';
 import { Journal, Statement } from '@/components/home/Intro';
 import { LightStudy } from '@/components/home/LightStudy';
 import { Marquee } from '@/components/home/Marquee';
@@ -17,9 +18,10 @@ export default async function HomePage() {
   const [{ home, collections, products }, t] = await Promise.all([getLocalSite(), getT()]);
   return (
     <>
+      <VideoHero />
+      <Statement data={home.statement} />
       <Hero slides={home.hero} />
       <Marquee words={home.promises} />
-      <Statement data={home.statement} />
       <Signature items={home.signature} />
       <Promenade collections={collections} />
       <Editorial data={home.editorial} />

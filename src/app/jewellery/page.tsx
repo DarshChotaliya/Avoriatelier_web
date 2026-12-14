@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function JewelleryPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   const { type } = await searchParams;
-  const { products } = await getLocalSite();
+  const { products, collections } = await getLocalSite();
   const t = await getT();
   return (
     <div className="shop">
@@ -27,7 +27,7 @@ export default async function JewelleryPage({ searchParams }: { searchParams: Pr
           <p>{t('Rings, earrings, necklaces and bracelets.')}</p>
         </div>
       </header>
-      <Catalogue key={type ?? 'All'} products={products} initialType={type} />
+      <Catalogue key={type ?? 'All'} products={products} collections={collections.map(({ slug, name }) => ({ slug, name }))} initialType={type} />
     </div>
   );
 }

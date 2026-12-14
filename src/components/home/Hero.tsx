@@ -31,17 +31,18 @@ const INTRO_EDGE = '/img/avori/hd-edge.png';
 const INTRO_VIDEO = '/video/intro-rings.mp4#t=3.5';
 // Only in case the video stalls and never reports its end.
 const FILM_MAX_MS = 16000;
+// How long the logo (star, letters, tagline) stays before the video takes over.
+const LOGO_HOLD_MS = 900;
+// How long the zoom through the logo takes (the video is inside the letters).
+const ZOOM_MS = 1300;
+// How long the video plays inside the letters before the zoom starts.
+const VIDEO_SHOW_MS = 300;
 const O_CX = 384.9;
 const O_CY = 87.6;
 const O_HALF = 56.6;
 
 // Plays on every fresh load/refresh; skips when returning to Home via in-app navigation.
 let playedInPage = false;
-
-function easeInOutExpo(t: number) {
-  if (t === 0 || t === 1) return t;
-  return t < 0.5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2;
-}
 
 // The photo is a pair, so each half is its own layer: it drops in and swings like a hung earring.
 function Piece({ slide, load, first }: { slide: HeroSlide; load: boolean; first: boolean }) {
@@ -94,6 +95,10 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
   const [leaving, setLeaving] = useState(false);
 
   const [phase, setPhase] = useState<'intro' | 'opening' | 'film' | 'done'>(() => (playedInPage ? 'done' : 'intro'));
+  // The film screen under the opening waits for this before its logo settles in.
+  useEffect(() => {
+    if (phase === 'done') document.documentElement.dataset.opened = '';
+  }, [phase]);
   const [heroRevealed, setHeroRevealed] = useState(() => playedInPage);
   const [box, setBox] = useState({ left: 0, top: 0, scale: 0.62 });
   const [index, go] = useAutoIndex(slides.length, SLIDE_MS, inView && phase === 'done');
@@ -117,7 +122,7 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
       video.muted = true;
       video.play().catch(() => {});
     }
-    const timer = window.setTimeout(() => setWritten(true), 1000);
+    const timer = window.setTimeout(() => setWritten(true), LOGO_HOLD_MS);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -177,10 +182,10 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
 
     if (phase === 'intro') {
       // With the video ready the letters open straight onto it.
-      timer = window.setTimeout(startOpening, inside ? 150 : 2600);
+      timer = window.setTimeout(startOpening, inside ? VIDEO_SHOW_MS : 2600);
     } else if (phase === 'opening') {
       const start = performance.now();
-      const duration = inside ? 1100 : 1700;
+      const duration = inside ? ZOOM_MS : 2400;
       // Far enough that the hole of the O covers the whole screen.
       const scale = (wordRef.current?.getBoundingClientRect().width ?? 460) / 700;
       const full = Math.max(8, (Math.hypot(window.innerWidth, window.innerHeight) * 0.62) / (O_HALF * scale));
@@ -188,7 +193,7 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
 
       const tick = (now: number) => {
         const raw = Math.min(1, (now - start) / duration);
-        const p = easeInOutExpo(raw);
+        const p = raw < 0.5 ? 4 * raw ** 3 : 1 - (-2 * raw + 2) ** 3 / 2;
         const s = Math.pow(full, p);
         const zoom = `translate(${O_CX}, ${O_CY}) scale(${s}) translate(${-O_CX}, ${-O_CY})`;
         zoomRef.current?.setAttribute('transform', zoom);
@@ -208,11 +213,9 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
         if (raw < 1) {
           raf = window.requestAnimationFrame(tick);
         } else {
-          if (inside) setPhase('film');
-          else {
-            setHeroRevealed(true);
-            setPhase('done');
-          }
+          // The zoom ends on the film screen (VideoHero) that is already playing underneath.
+          setHeroRevealed(true);
+          setPhase('done');
         }
       };
 

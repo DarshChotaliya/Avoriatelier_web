@@ -14,6 +14,8 @@ export type Product = {
   image: Img;
   worn?: Img | null;
   gallery: Img[];
+  /** Real photos of the piece in other metal colours; the first one is the main photo. */
+  metalPhotos?: Partial<Record<'Yellow' | 'White' | 'Rose', Img[]>>;
   videoUrl?: string | null;
   featured: boolean;
   available: boolean;

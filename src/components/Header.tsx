@@ -15,11 +15,12 @@ export function Header() {
   const clear = !scrolled && (isHome || pathname === '/jewellery' || /^\/collections\/[^/]+$/.test(pathname));
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    // On the home page the header stays see-through for as long as the film and its big logo are on screen.
+    const onScroll = () => setScrolled(window.scrollY > (isHome ? window.innerHeight * 0.58 : 40));
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [isHome]);
 
   return (
     <header className={`head${clear ? ' is-clear' : ''}${clear && isHome ? ' is-home-clear' : ''}`}>
