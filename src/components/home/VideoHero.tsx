@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 
-const START = 3.5;
+const START = 0.5;
 
 /** The first screen of the home page: the film, with the wordmark over it. Scrolling, the wordmark shrinks up into the header. */
 export function VideoHero() {
@@ -54,7 +54,7 @@ export function VideoHero() {
       <div className="vhero-film">
         <video
           ref={video}
-          src={`/video/intro-rings.mp4#t=${START}`}
+          src={`/video/intro-hero.mp4#t=${START}`}
           autoPlay
           muted
           playsInline

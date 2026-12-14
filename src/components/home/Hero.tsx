@@ -28,7 +28,7 @@ const INTRO_WHITE = '/img/avori/hd-white.png';
 const INTRO_EDGE = '/img/avori/hd-edge.png';
 // Plays inside the letters, then fills the screen and runs to its end.
 // It starts where the face is already in view, which also keeps the opening short.
-const INTRO_VIDEO = '/video/intro-rings.mp4#t=3.5';
+const INTRO_VIDEO = '/video/intro-hero.mp4#t=0.5';
 // Only in case the video stalls and never reports its end.
 const FILM_MAX_MS = 16000;
 // How long the logo (star, letters, tagline) stays before the video takes over.
@@ -88,6 +88,7 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
   const holeRef = useRef<SVGImageElement>(null);
   const whiteRef = useRef<SVGImageElement>(null);
   const curtainRef = useRef<SVGSVGElement>(null);
+  const dimRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const edgeRef = useRef<SVGImageElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -204,6 +205,7 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
         whiteRef.current?.setAttribute('opacity', (inside ? 0 : fade).toFixed(3));
         edgeRef.current?.setAttribute('opacity', (inside ? fade : 0).toFixed(3));
         holeRef.current?.setAttribute('opacity', Math.min(1, Math.max(0, (p - 0.3) / 0.45)).toFixed(3));
+        dimRef.current?.style.setProperty('opacity', Math.min(1, Math.max(0, (p - 0.55) / 0.4)).toFixed(3));
         curtainRef.current?.style.setProperty('opacity', Math.min(1, (1 - raw) / 0.08).toFixed(3));
         if (!inside && !revealedMid && p >= 0.2) {
           revealedMid = true;
@@ -352,6 +354,7 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
             </div>
             {settings.tagline && <p className="r-curtain-tag">{settings.tagline}</p>}
           </div>
+          <div ref={dimRef} className="r-curtain-dim" aria-hidden="true" />
         </div>
       )}
 

@@ -554,7 +554,7 @@
 .vhero-x { display: flex; flex-direction: column; align-items: center; gap: 16px; opacity: calc(1 - var(--p)); }
 .vhero-wordbox { will-change: transform; transform-origin: 50% 50%; }
 .vhero-star { width: 18px; height: 18px; color: var(--gold-l); animation: logo-star-in 1s .3s var(--ease) both; }
-.vhero-word { width: min(720px, 80vw); height: auto; animation: vhero-in 2.2s .3s cubic-bezier(.16, 1, .3, 1) both; }
+.vhero-word { width: min(720px, 80vw); height: auto; animation: vhero-in 1.4s .1s cubic-bezier(.16, 1, .3, 1) both; }
 .vhero-logo i { width: min(120px, 28vw); height: 1px; background: linear-gradient(90deg, transparent, var(--gold-l), transparent); animation: logo-rule-in .9s 2s var(--ease) both; }
 .vhero-logo p { font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-l); animation: hero-fade-up .9s 2.2s var(--ease) both; }
 @keyframes vhero-in { from { transform: scale(.45); opacity: 0; filter: blur(14px); } 60% { filter: blur(0); } to { transform: none; opacity: 1; filter: blur(0); } }
@@ -568,7 +568,7 @@
 /* After the logo has zoomed open onto the film, the screen settles in: shade, then logo, line and tagline. */
 .vhero-star, .vhero-word, .vhero-logo i, .vhero-logo p, .vhero-shade { animation-play-state: paused; }
 html[data-opened] .vhero-star, html[data-opened] .vhero-word, html[data-opened] .vhero-logo i, html[data-opened] .vhero-logo p, html[data-opened] html[data-opened] .vhero-shade { animation-play-state: running; }
-.vhero-shade { animation: vhero-shade 1.6s both; }
+.vhero-shade { animation: none; }
 @keyframes vhero-shade { from { opacity: 0; } }
 
 /* Between the film and the pieces: as the section comes up, the photo opens from the left, the words rise
@@ -588,3 +588,6 @@ html[data-opened] .vhero-star, html[data-opened] .vhero-word, html[data-opened] 
 @keyframes find-rise { from { opacity: 0; translate: 0 70px; } to { opacity: 1; translate: 0 0; } }
 @keyframes find-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .find::before, .find-photo, .find-photo img, .find-side > * { animation: none; } }
+
+/* Darkens the opening video as it opens, so the hand-over to the video screen has no flash. */
+.r-curtain-dim { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; background: linear-gradient(rgb(1 25 20 / .3), rgb(1 25 20 / .3)), radial-gradient(60% 50% at 50% 50%, rgb(1 25 20 / .45), transparent 80%), linear-gradient(rgb(1 25 20 / .85), rgb(1 25 20 / .5) 90px, transparent 220px, transparent 70%, rgb(1 25 20 / .6)); }
