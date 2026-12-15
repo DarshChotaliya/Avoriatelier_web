@@ -1,8 +1,16 @@
 'use client';
-import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 
 const START = 0.5;
+
+// One slice per letter of /img/avori/hd-white.png (2800x700), so the letters can arrive one by one.
+const LETTERS = [
+  'polygon(0 0, 16% 0, 27.4% 100%, 0 100%)',
+  'polygon(16% 0, 45.4% 0, 40.7% 26%, 38% 100%, 27.4% 100%)',
+  'polygon(45.4% 0, 67.6% 0, 67.6% 100%, 38% 100%, 40.7% 26%)',
+  'polygon(67.6% 0, 90.4% 0, 90.4% 100%, 67.6% 100%)',
+  'polygon(90.4% 0, 100% 0, 100% 100%, 90.4% 100%)',
+];
 
 /** The first screen of the home page: the film, with the wordmark over it. Scrolling, the wordmark shrinks up into the header. */
 export function VideoHero() {
@@ -65,7 +73,14 @@ export function VideoHero() {
       <div className="vhero-shade" aria-hidden="true" />
       <div className="vhero-logo">
         <div className="vhero-wordbox" ref={box}>
-          <Image className="vhero-word" src="/img/avori/wordmark-hd.png" alt="Avori" width={1200} height={445} priority sizes="(max-width: 900px) 80vw, 720px" />
+          <div className="vhero-letters" role="img" aria-label="Avori">
+            {LETTERS.map((mask, i) => (
+              <span key={i} className="vhero-letter" aria-hidden="true" style={{ clipPath: mask }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="vhero-word" src="/img/avori/hd-white.png" alt="" draggable={false} style={{ animationDelay: `${0.15 + i * 0.22}s` }} />
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

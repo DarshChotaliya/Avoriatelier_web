@@ -454,7 +454,7 @@
 .hero .glint svg { display: block; width: 100%; height: 100%; }
 /* The wordmark, drawn in outline across the whole hero, behind every piece. */
 .hero .hero-ghost { position: absolute; left: 3vw; top: 50%; width: 94vw; height: auto; translate: calc(var(--mx) * 26px) calc(-50% + var(--my) * 14px);
-  opacity: .42; pointer-events: none; transition: translate .8s var(--ease); animation: hero-ghost 2.6s .3s var(--ease) both; }
+  opacity: .24; pointer-events: none; transition: translate .8s var(--ease); animation: hero-ghost 2.6s .3s var(--ease) both; }
 .hero.is-waiting .hero-ghost { animation: none; opacity: 0; }
 .hero .stage::before { content: ''; position: absolute; z-index: -1; inset: 4% 14%; border-radius: 50%; pointer-events: none;
   background: radial-gradient(closest-side, rgb(210 186 134 / .22), transparent); animation: hero-breathe 6s ease-in-out infinite; }
@@ -554,7 +554,10 @@
 .vhero-x { display: flex; flex-direction: column; align-items: center; gap: 16px; opacity: calc(1 - var(--p)); }
 .vhero-wordbox { will-change: transform; transform-origin: 50% 50%; }
 .vhero-star { width: 18px; height: 18px; color: var(--gold-l); animation: logo-star-in 1s .3s var(--ease) both; }
-.vhero-word { width: min(720px, 80vw); height: auto; animation: vhero-in 1.4s .1s cubic-bezier(.16, 1, .3, 1) both; }
+.vhero-letters { position: relative; margin: 0; width: min(720px, 80vw); aspect-ratio: 4 / 1; }
+.vhero-letter { position: absolute; inset: 0; }
+.vhero-word { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 14px rgb(0 0 0 / .25)); animation: vhero-letter .9s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes vhero-letter { from { opacity: 0; transform: translateY(.35em) scale(.9); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
 .vhero-logo i { width: min(120px, 28vw); height: 1px; background: linear-gradient(90deg, transparent, var(--gold-l), transparent); animation: logo-rule-in .9s 2s var(--ease) both; }
 .vhero-logo p { font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-l); animation: hero-fade-up .9s 2.2s var(--ease) both; }
 @keyframes vhero-in { from { transform: scale(.45); opacity: 0; filter: blur(14px); } 60% { filter: blur(0); } to { transform: none; opacity: 1; filter: blur(0); } }
