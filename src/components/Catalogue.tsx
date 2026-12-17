@@ -46,7 +46,7 @@ function Menu({ name, value, open, onToggle, children }: { name: string; value?:
 
 /** The jewellery list: filter bar, column switch, sort, a filter drawer and the tiles. */
 export function Catalogue({ products, collections, initialType = 'All' }: { products: Product[]; collections: { slug: string; name: string }[]; initialType?: string }) {
-  const { t, open } = useUI();
+  const { t, open, settings } = useUI();
   const [menu, setMenu] = useState('');
   const [colour, setColour] = useState('');
   const [purity, setPurity] = useState('');
@@ -147,10 +147,10 @@ export function Catalogue({ products, collections, initialType = 'All' }: { prod
         </aside>
       </div>
 
-      {/* A true line only: gifts and offers go here once the business gives them. */}
+      {/* Edited in the ERP (Website settings). A true line only: offers go here once the business gives them. */}
       <p className="shop-note">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.5S9.500 2 12 7c2.500-5 5-4 5-2.500S15 7 12 7" /></svg>
-        <button onClick={() => open({ kind: 'booking' })}>{t('Book a private viewing and see any piece before you buy')}</button>
+        <button onClick={() => open({ kind: 'booking' })}>{t(settings.shopNote)}</button>
       </p>
 
       <div className="grid in">

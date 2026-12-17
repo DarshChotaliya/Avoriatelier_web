@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function CollectionPage({ params }: Params) {
   const { slug } = await params;
-  const { collections, products, pages } = await getLocalSite();
+  const { collections, products, pages, photos } = await getLocalSite();
   const collection = collections.find((c) => c.slug === slug);
   if (!collection) notFound();
   const note = pages.collectionNotes.find((n) => n.collection === slug);
@@ -54,7 +54,7 @@ export default async function CollectionPage({ params }: Params) {
           </Link>
         ))}
       </div>
-      <Invite image="/img/avori/a57.jpg" title="See it in person" text="Ask for the pieces you like and we will have them ready." href="/contact" label="Arrange a viewing" />
+      <Invite image={photos.banners.collection.url} title="See it in person" text="Ask for the pieces you like and we will have them ready." href="/contact" label="Arrange a viewing" />
     </>
   );
 }

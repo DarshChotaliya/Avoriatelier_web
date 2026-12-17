@@ -32,11 +32,13 @@ The website never changes stock, purchases or sales. It reads stock to show "Sol
 | Upload photos or video | Media Library | Choose file, describe it, upload. Large photos are reduced automatically. |
 | New collection | Web Collections | Name, text, cover photo, publish. |
 | Change home page words or photos | Pages & Settings -> Home page | Edit, Save. |
+| Change menu photos or page banners | Pages & Settings -> Menu & page photos | Change, Save. |
 | Atelier, bespoke, guides, questions, policies | Pages & Settings -> second tab | Edit, Save. |
 | Phone, address, announcement bar, footer note | Pages & Settings -> Website settings | Edit, Save. |
 | Answer a viewing or enquiry | Enquiries | Call or email, set Contacted / Closed, add notes. |
-| Handle an order | Web Orders | When paid: make the sales invoice in Sales Invoices, then set the order to **Fulfilled**. |
-| Email list | Subscribers | Download CSV into the email service. Only subscribed addresses are included. |
+| Handle an order | Web Orders | When paid: **Make sales invoice**, then enter the courier and tracking number (**Save shipping**), later tick **Delivered**. |
+| Email your subscribers | Email Campaigns | New campaign, save the draft, send a test to yourself, then **Send**. |
+| Email list | Subscribers | See who subscribed; download CSV. Only subscribed addresses are included. |
 
 Owner and Manager roles can see and edit the Website menu; other roles cannot.
 
@@ -46,6 +48,14 @@ The code is in place but off until the keys are set on the **server** (never in 
 `Web__Razorpay__KeyId`, `Web__Razorpay__KeySecret`, `Web__Razorpay__WebhookSecret`, and in the Razorpay dashboard a
 webhook to `https://<domain>/api/public/web/payments/webhook` for `payment.captured`. Test with Razorpay test keys first.
 Until then, orders are recorded as "Awaiting payment" and the visitor is told you will contact them.
+
+## Email (order mails and campaigns)
+
+Off until set on the **server**: `Web__Email__Host`, `Web__Email__Port` (587, STARTTLS), `Web__Email__User`,
+`Web__Email__Password`, `Web__Email__From`, optional `Web__Email__TeamAddress` (new-order notice) and `Web__SiteUrl`.
+Use an email service (Brevo, Amazon SES, Zoho ...) and set SPF, DKIM and DMARC on the domain.
+
+Customers can follow their order at `/track` with the order number and mobile number.
 
 ## Languages
 
@@ -73,5 +83,6 @@ for non-commercial use, so check the plan before using it for the business.
 
 ## Not built yet
 
-Sending email (invoice PDF, booking confirmation, campaigns) needs an email service; ERP customers' birthday and
-consent fields; product import in bulk.
+Courier company integration (tracking numbers are typed in; check that the courier accepts jewellery), invoice PDF and
+booking confirmation mails, customer accounts, coupons, returns, ERP customers' birthday and consent fields, product
+import in bulk.

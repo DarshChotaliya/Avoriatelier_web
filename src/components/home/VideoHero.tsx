@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
-
-const START = 0.5;
+import type { Film } from '@/lib/types';
 
 // One slice per letter of /img/avori/hd-white.png (2800x700), so the letters can arrive one by one.
 const LETTERS = [
@@ -13,7 +12,7 @@ const LETTERS = [
 ];
 
 /** The first screen of the home page: the film, with the wordmark over it. Scrolling, the wordmark shrinks up into the header. */
-export function VideoHero() {
+export function VideoHero({ film }: { film: Film }) {
   const video = useRef<HTMLVideoElement>(null);
   const section = useRef<HTMLElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -43,9 +42,9 @@ export function VideoHero() {
       const scale = 1 + (to.w / from.w - 1) * e;
       // The section scrolls away under it, so the shift cancels that and lands the wordmark on the header.
       const dy = y + (to.y - from.y) * e;
-      word.style.transform = `translate(${(to.x - from.x) * e}px, ${dy}px) scale(${scale})`;
+      word.style.transform = `scale(${1 + p * 0.12})`;
       const hand = Math.min(1, Math.max(0, (p - 0.92) / 0.08));
-      word.style.opacity = String(1 - hand);
+      word.style.opacity = String(Math.max(0, 1 - p * 1.25) * (1 - hand));
       root.style.setProperty('--p', String(Math.min(1, p * 2.5)));
       if (p >= 1 && y > window.innerHeight * 0.6) word.style.visibility = 'hidden';
       else word.style.visibility = '';
@@ -62,12 +61,12 @@ export function VideoHero() {
       <div className="vhero-film">
         <video
           ref={video}
-          src={`/video/intro-hero.mp4#t=${START}`}
+          src={`${film.url}#t=${film.start}`}
           autoPlay
           muted
           playsInline
           preload="auto"
-          onEnded={(e) => { e.currentTarget.currentTime = START; e.currentTarget.play().catch(() => {}); }}
+          onEnded={(e) => { e.currentTarget.currentTime = film.start; e.currentTarget.play().catch(() => {}); }}
         />
       </div>
       <div className="vhero-shade" aria-hidden="true" />
@@ -77,7 +76,7 @@ export function VideoHero() {
             {LETTERS.map((mask, i) => (
               <span key={i} className="vhero-letter" aria-hidden="true" style={{ clipPath: mask }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="vhero-word" src="/img/avori/hd-white.png" alt="" draggable={false} style={{ animationDelay: `${0.15 + i * 0.22}s` }} />
+                <img className="vhero-word" src="/img/avori/hd-white.png" alt="" draggable={false} style={{ animationDelay: `0.1s` }} />
               </span>
             ))}
           </div>

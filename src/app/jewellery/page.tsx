@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function JewelleryPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   const { type } = await searchParams;
-  const { products, collections } = await getLocalSite();
+  const { products, collections, photos } = await getLocalSite();
   const t = await getT();
   return (
     <div className="shop">
@@ -19,7 +19,7 @@ export default async function JewelleryPage({ searchParams }: { searchParams: Pr
         <Image src="/img/logo-white.png" alt="" width={260} height={65} priority />
       </div>
       <header className="shop-banner">
-        <Image src="/img/avori/a114.jpg" alt="" fill priority sizes="100vw" />
+        <Image src={photos.banners.shop.url} alt="" fill priority sizes="100vw" />
         <div>
           <h1 aria-label={t(type ?? 'Jewellery')}>
             {[...t(type ?? 'Jewellery')].map((c, i) => <span key={i} aria-hidden="true" style={{ '--n': i } as React.CSSProperties}>{c}</span>)}

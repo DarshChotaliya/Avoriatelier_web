@@ -103,6 +103,7 @@ export function Checkout() {
         <h1>{state === 'paid' ? 'Payment received' : 'Order received'}</h1>
         <p>Your order number is <strong>{order.orderNo}</strong>, {price(order.total)}.</p>
         {state === 'placed' && <p>Online payment is not connected yet. We will contact you to complete the payment.</p>}
+        <p><Link className="link" href="/track">Track your order</Link> with this number and your mobile number.</p>
         <Link className="btn" href="/jewellery">Continue looking</Link>
       </div>
     );

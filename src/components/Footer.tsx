@@ -21,7 +21,7 @@ export async function Footer({ settings }: { settings: Settings }) {
         </nav>
         <nav aria-label={t('Help')}>
           <h3>{t('Help')}</h3>
-          <Link href="/contact">{t('Contact')}</Link><Link href="/bespoke">{t('Bespoke')}</Link><Link href="/faq">{t('Questions')}</Link><Link href="/guides/diamond">{t('Diamond guide')}</Link><Link href="/guides/ring-size">{t('Ring size')}</Link><Link href="/guides/care">{t('Care guide')}</Link>
+          <Link href="/contact">{t('Contact')}</Link><Link href="/track">{t('Track order')}</Link><Link href="/bespoke">{t('Bespoke')}</Link><Link href="/faq">{t('Questions')}</Link><Link href="/guides/diamond">{t('Diamond guide')}</Link><Link href="/guides/ring-size">{t('Ring size')}</Link><Link href="/guides/care">{t('Care guide')}</Link>
         </nav>
         <nav aria-label={t('Policies')}>
           <h3>{t('Policies')}</h3>

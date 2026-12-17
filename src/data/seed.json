@@ -9,9 +9,15 @@
   "hours": "",
   "instagram": "",
   "announcement": "",
-  "previewNote": "Design preview: photographs, prices and details are placeholders"
+  "previewNote": "Design preview: photographs, prices and details are placeholders",
+  "shopNote": "Book a private viewing and see any piece before you buy"
  },
  "home": {
+  "film": {
+   "url": "/video/intro-hero.mp4",
+   "alt": "A woman wearing a necklace",
+   "start": 0.5
+  },
   "hero": [
    {
     "eyebrow": "Verdure",
@@ -62,12 +68,6 @@
     "zoomMobile": 1
    }
   ],
-  "promises": [
-   "Graded diamonds",
-   "Lifetime care",
-   "Private viewings",
-   "Bespoke work"
-  ],
   "statement": {
    "eyebrow": "The house of Avori",
    "text": "Diamonds chosen with care, cut and polished to hold their fire for a lifetime.",
@@ -115,25 +115,6 @@
     "focus": "50% 55%"
    }
   ],
-  "editorial": {
-   "collection": "verdure",
-   "eyebrow": "Verdure",
-   "title": "Deep colour beside white light",
-   "text": "Emerald and diamond, set so that each makes the other brighter.",
-   "linkLabel": "Explore Verdure",
-   "image": {
-    "url": "/img/avori/a62.jpg",
-    "alt": "Woman wearing a green double line bracelet",
-    "width": 1400,
-    "height": 1400
-   },
-   "productImage": {
-    "url": "/img/avori/a74.jpg",
-    "alt": "Leaf drop earrings",
-    "width": 1400,
-    "height": 1400
-   }
-  },
   "light": {
    "eyebrow": "A study in light",
    "title": "Hold their fire",
@@ -1815,5 +1796,136 @@
    "available": true,
    "worn": null
   }
- ]
+ ],
+ "photos": {
+  "menu": {
+   "rings": {
+    "url": "/img/avori/a52.jpg",
+    "alt": "Rings",
+    "focus": "60% 70%"
+   },
+   "earrings": {
+    "url": "/img/avori/a57.jpg",
+    "alt": "Earrings",
+    "focus": "50% 35%"
+   },
+   "necklaces": {
+    "url": "/img/avori/a0.jpg",
+    "alt": "Necklaces",
+    "focus": "50% 45%"
+   },
+   "bracelets": {
+    "url": "/img/avori/a62.jpg",
+    "alt": "Bracelets",
+    "focus": "40% 70%"
+   },
+   "engagementRings": {
+    "url": "/img/avori/a52.jpg",
+    "alt": "Engagement rings",
+    "focus": "65% 65%"
+   },
+   "choosingDiamond": {
+    "url": "/img/avori/a21.jpg",
+    "alt": "Choosing a diamond"
+   },
+   "findRingSize": {
+    "url": "/img/avori/a26.jpg",
+    "alt": "Find your ring size",
+    "focus": "50% 52%"
+   },
+   "birthday": {
+    "url": "/img/avori/a0.jpg",
+    "alt": "For a birthday",
+    "focus": "50% 40%"
+   },
+   "anniversary": {
+    "url": "/img/avori/a62.jpg",
+    "alt": "For an anniversary",
+    "focus": "35% 68%"
+   },
+   "everyDay": {
+    "url": "/img/avori/a57.jpg",
+    "alt": "For every day",
+    "focus": "50% 40%"
+   },
+   "ownPiece": {
+    "url": "/img/avori/a46.jpg",
+    "alt": "A piece of your own",
+    "focus": "50% 35%"
+   },
+   "bookViewing": {
+    "url": "/img/avori/a0.jpg",
+    "alt": "Book a private viewing",
+    "focus": "50% 55%"
+   },
+   "howMade": {
+    "url": "/img/avori/a7.jpg",
+    "alt": "How a piece is made",
+    "focus": "50% 55%"
+   },
+   "journal": {
+    "url": "/img/avori/a38.jpg",
+    "alt": "Journal",
+    "focus": "60% 50%"
+   },
+   "careGuide": {
+    "url": "/img/avori/a46.jpg",
+    "alt": "Care guide",
+    "focus": "50% 60%"
+   }
+  },
+  "banners": {
+   "shop": {
+    "url": "/img/avori/a114.jpg",
+    "alt": "Jewellery"
+   },
+   "atelier": {
+    "url": "/img/avori/a7.jpg",
+    "alt": "The atelier bench"
+   },
+   "collection": {
+    "url": "/img/avori/a57.jpg",
+    "alt": "See it in person"
+   },
+   "engagement": {
+    "url": "/img/avori/a0.jpg",
+    "alt": "Try them on"
+   },
+   "gifts": {
+    "url": "/img/avori/a62.jpg",
+    "alt": "Gift ideas"
+   },
+   "questions": {
+    "url": "/img/avori/a57.jpg",
+    "alt": "Questions"
+   },
+   "ringSize": {
+    "url": "/img/avori/a52.jpg",
+    "alt": "Ring size"
+   },
+   "guides": {
+    "url": "/img/avori/a0.jpg",
+    "alt": "Guides"
+   },
+   "login": {
+    "url": "/img/avori/a60.jpg",
+    "alt": "Wave cuff worn on the wrist"
+   }
+  },
+  "home": {
+   "modelPhoto": {
+    "url": "/img/avori/a0.jpg",
+    "alt": "Jewellery worn by a model"
+   },
+   "product": "leaf-necklace",
+   "leftPhoto": {
+    "url": "/img/avori/a52.jpg",
+    "alt": "Pearl ring worn on the hand"
+   },
+   "rightPhoto": {
+    "url": "/img/avori/a62.jpg",
+    "alt": "Line bracelet worn on the wrist"
+   }
+  }
+ }
 }

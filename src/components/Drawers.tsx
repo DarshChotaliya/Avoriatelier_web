@@ -31,35 +31,35 @@ type MenuItem = { key: string; label: string; href: string; all: string; banners
 const PALE = new Set(['/img/model-earring.jpg', '/img/model-necklace.jpg', '/img/emerald-pedestal.jpg', '/img/solitaire-light.jpg', '/img/stone.jpg']);
 
 function useMenuItems(): MenuItem[] {
-  const { collections } = useUI();
+  const { collections, photos } = useUI();
   const banner = (title: string, href: string, image: string, focus?: string): Banner => ({ title, href, image, focus, dark: PALE.has(image) });
   return [
     { key: 'jewellery', label: 'Jewellery', href: '/jewellery', all: 'All jewellery', banners: [
-      banner('Rings', '/jewellery?type=Rings', '/img/avori/a52.jpg', '60% 70%'),
-      banner('Earrings', '/jewellery?type=Earrings', '/img/avori/a57.jpg', '50% 35%'),
-      banner('Necklaces', '/jewellery?type=Necklaces', '/img/avori/a0.jpg', '50% 45%'),
-      banner('Bracelets', '/jewellery?type=Bracelets', '/img/avori/a62.jpg', '40% 70%'),
+      banner('Rings', '/jewellery?type=Rings', photos.menu.rings.url, photos.menu.rings.focus),
+      banner('Earrings', '/jewellery?type=Earrings', photos.menu.earrings.url, photos.menu.earrings.focus),
+      banner('Necklaces', '/jewellery?type=Necklaces', photos.menu.necklaces.url, photos.menu.necklaces.focus),
+      banner('Bracelets', '/jewellery?type=Bracelets', photos.menu.bracelets.url, photos.menu.bracelets.focus),
     ] },
     { key: 'collections', label: 'Collections', href: '/collections', all: 'All collections',
       banners: collections.map((c) => banner(c.name, `/collections/${c.slug}`, c.image.url, '50% 55%')) },
     { key: 'engagement', label: 'Engagement & wedding', href: '/engagement', all: 'All engagement', banners: [
-      banner('Engagement rings', '/engagement', '/img/avori/a52.jpg', '65% 65%'),
-      banner('Choosing a diamond', '/guides/diamond', '/img/avori/a21.jpg'),
-      banner('Find your ring size', '/guides/ring-size', '/img/avori/a26.jpg', '50% 52%'),
+      banner('Engagement rings', '/engagement', photos.menu.engagementRings.url, photos.menu.engagementRings.focus),
+      banner('Choosing a diamond', '/guides/diamond', photos.menu.choosingDiamond.url, photos.menu.choosingDiamond.focus),
+      banner('Find your ring size', '/guides/ring-size', photos.menu.findRingSize.url, photos.menu.findRingSize.focus),
     ] },
     { key: 'gifts', label: 'Gifts', href: '/gifts', all: 'All gift ideas', banners: [
-      banner('For a birthday', '/gifts', '/img/avori/a0.jpg', '50% 40%'),
-      banner('For an anniversary', '/gifts', '/img/avori/a62.jpg', '35% 68%'),
-      banner('For every day', '/collections/etoile', '/img/avori/a57.jpg', '50% 40%'),
+      banner('For a birthday', '/gifts', photos.menu.birthday.url, photos.menu.birthday.focus),
+      banner('For an anniversary', '/gifts', photos.menu.anniversary.url, photos.menu.anniversary.focus),
+      banner('For every day', '/collections/etoile', photos.menu.everyDay.url, photos.menu.everyDay.focus),
     ] },
     { key: 'bespoke', label: 'Bespoke', href: '/bespoke', all: 'About bespoke', banners: [
-      banner('A piece of your own', '/bespoke', '/img/avori/a46.jpg', '50% 35%'),
-      banner('Book a private viewing', '/contact', '/img/avori/a0.jpg', '50% 55%'),
+      banner('A piece of your own', '/bespoke', photos.menu.ownPiece.url, photos.menu.ownPiece.focus),
+      banner('Book a private viewing', '/contact', photos.menu.bookViewing.url, photos.menu.bookViewing.focus),
     ] },
     { key: 'atelier', label: 'The atelier', href: '/atelier', all: 'About the atelier', banners: [
-      banner('How a piece is made', '/atelier', '/img/avori/a7.jpg', '50% 55%'),
-      banner('Journal', '/journal', '/img/avori/a38.jpg', '60% 50%'),
-      banner('Care guide', '/guides/care', '/img/avori/a46.jpg', '50% 60%'),
+      banner('How a piece is made', '/atelier', photos.menu.howMade.url, photos.menu.howMade.focus),
+      banner('Journal', '/journal', photos.menu.journal.url, photos.menu.journal.focus),
+      banner('Care guide', '/guides/care', photos.menu.careGuide.url, photos.menu.careGuide.focus),
     ] },
   ];
 }

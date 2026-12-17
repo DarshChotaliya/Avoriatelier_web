@@ -5,7 +5,7 @@ import { getLocalSite, getT } from '@/lib/i18n-server';
 export const metadata: Metadata = { title: 'Questions', description: 'Private viewings, bespoke commissions, payment, delivery and care.', alternates: { canonical: '/faq' } };
 
 export default async function Page() {
-  const [{ pages }, t] = await Promise.all([getLocalSite(), getT()]);
+  const [{ pages, photos }, t] = await Promise.all([getLocalSite(), getT()]);
   const { faq } = pages;
   const data = {
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -18,7 +18,7 @@ export default async function Page() {
       <div className="faq-groups">
         {faq.groups.map((g) => <section key={g.title}><h2>{g.title}</h2><Questions items={g.items} /></section>)}
       </div>
-      <Invite image="/img/avori/a57.jpg" title={t('Something else?')} text={t('Write to us and a person will answer.')} href="/contact" label={t('Contact us')} />
+      <Invite image={photos.banners.questions.url} title={t('Something else?')} text={t('Write to us and a person will answer.')} href="/contact" label={t('Contact us')} />
     </div>
   );
 }

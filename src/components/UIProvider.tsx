@@ -2,7 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { translator, type Lang, type T } from '@/lib/i18n';
-import type { Collection, Product, Settings } from '@/lib/types';
+import type { Collection, Product, Settings, Photos } from '@/lib/types';
 
 export type Panel =
   | { kind: 'menu' }
@@ -22,6 +22,7 @@ type UI = {
   products: Product[];
   collections: Collection[];
   settings: Settings;
+  photos: Photos;
   find: (slug: string) => Product | undefined;
   panel: Panel | null;
   open: (panel: Panel) => void;
@@ -53,8 +54,8 @@ function read<T>(key: string, fallback: T): T {
   }
 }
 
-export function UIProvider({ lang, products, collections, settings, children }: {
-  lang: Lang; products: Product[]; collections: Collection[]; settings: Settings; children: React.ReactNode;
+export function UIProvider({ lang, products, collections, settings, photos, children }: {
+  lang: Lang; products: Product[]; collections: Collection[]; settings: Settings; photos: Photos; children: React.ReactNode;
 }) {
   const [panel, setPanel] = useState<Panel | null>(null);
   const [bag, setBag] = useState<BagLine[]>([]);
@@ -91,7 +92,7 @@ export function UIProvider({ lang, products, collections, settings, children }: 
   const value = useMemo<UI>(() => {
     const lines = bag.filter((line) => products.some((p) => p.slug === line.slug));
     return {
-      lang, t: translator(lang), products, collections, settings, find, panel,
+      lang, t: translator(lang), products, collections, settings, photos, find, panel,
       open: setPanel,
       close: () => setPanel(null),
       bag: lines,
@@ -112,7 +113,7 @@ export function UIProvider({ lang, products, collections, settings, children }: 
       toast,
       notify: setToast,
     };
-  }, [lang, products, collections, settings, find, panel, bag, saved, toast]);
+  }, [lang, products, collections, settings, photos, find, panel, bag, saved, toast]);
 
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

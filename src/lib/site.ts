@@ -24,6 +24,7 @@ export const getSite = cache(async (): Promise<Site> => {
       settings: { ...sample.settings, ...data.settings },
       home: { ...sample.home, ...data.home },
       pages: { ...sample.pages, ...data.pages },
+      photos: { ...sample.photos, ...data.photos },
       collections: data.collections ?? [],
       products: data.products ?? [],
     };

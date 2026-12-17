@@ -556,8 +556,27 @@
 .vhero-star { width: 18px; height: 18px; color: var(--gold-l); animation: logo-star-in 1s .3s var(--ease) both; }
 .vhero-letters { position: relative; margin: 0; width: min(720px, 80vw); aspect-ratio: 4 / 1; }
 .vhero-letter { position: absolute; inset: 0; }
-.vhero-word { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 14px rgb(0 0 0 / .25)); animation: vhero-letter .9s cubic-bezier(.16, 1, .3, 1) both; }
-@keyframes vhero-letter { from { opacity: 0; transform: translateY(.35em) scale(.9); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.vhero-word { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 14px rgb(0 0 0 / .25)); animation: vhero-flicker 1.6s linear both; }
+@keyframes vhero-flicker {
+  0% { opacity: 0; filter: drop-shadow(0 0 0 #fff); }
+  6% { opacity: 1; filter: drop-shadow(0 0 24px #fff) brightness(1.6); }
+  12% { opacity: .05; filter: drop-shadow(0 0 0 #fff); }
+  20% { opacity: .9; filter: drop-shadow(0 0 20px #fff) brightness(1.5); }
+  27% { opacity: .1; }
+  36% { opacity: 1; filter: drop-shadow(0 0 28px #fff) brightness(1.6); }
+  44% { opacity: .25; filter: drop-shadow(0 0 0 #fff); }
+  52% { opacity: 1; filter: drop-shadow(0 0 18px #fff) brightness(1.3); }
+  60% { opacity: .5; }
+  70% { opacity: 1; filter: drop-shadow(0 0 12px #fff); }
+  100% { opacity: 1; filter: drop-shadow(0 2px 14px rgb(0 0 0 / .25)); }
+}
+@keyframes vhero-wipe-unused { from { clip-path: inset(0 100% 0 0); filter: drop-shadow(0 0 0 #fff); } 70% { filter: drop-shadow(0 0 14px rgb(255 255 255 / .6)); } to { clip-path: inset(0 0 0 0); filter: drop-shadow(0 2px 14px rgb(0 0 0 / .25)); } }
+/* A band of light crosses the letters once they are drawn. */
+.vhero-letters::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 244 214 / 1) 50%, transparent 60%) 160% 0 / 300% 100% no-repeat;
+  -webkit-mask: url(/img/avori/hd-white.png) center / 100% 100% no-repeat; mask: url(/img/avori/hd-white.png) center / 100% 100% no-repeat; }
+html[data-opened] .vhero-letters::after { opacity: 1; animation: vhero-sweep 4.5s 2.4s ease-in-out infinite; }
+@keyframes vhero-sweep { 0% { background-position: 160% 0; } 35%, 100% { background-position: -60% 0; } }
 .vhero-logo i { width: min(120px, 28vw); height: 1px; background: linear-gradient(90deg, transparent, var(--gold-l), transparent); animation: logo-rule-in .9s 2s var(--ease) both; }
 .vhero-logo p { font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-l); animation: hero-fade-up .9s 2.2s var(--ease) both; }
 @keyframes vhero-in { from { transform: scale(.45); opacity: 0; filter: blur(14px); } 60% { filter: blur(0); } to { transform: none; opacity: 1; filter: blur(0); } }
@@ -594,3 +613,33 @@ html[data-opened] .vhero-star, html[data-opened] .vhero-word, html[data-opened] 
 
 /* Darkens the opening video as it opens, so the hand-over to the video screen has no flash. */
 .r-curtain-dim { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; background: linear-gradient(rgb(1 25 20 / .3), rgb(1 25 20 / .3)), radial-gradient(60% 50% at 50% 50%, rgb(1 25 20 / .45), transparent 80%), linear-gradient(rgb(1 25 20 / .85), rgb(1 25 20 / .5) 90px, transparent 220px, transparent 70%, rgb(1 25 20 / .6)); }
+
+/* The film fades out as the page scrolls up to the next section. */
+@supports (animation-timeline: scroll()) {
+  .vhero-film, .vhero-shade { animation: vhero-fade linear both; animation-timeline: scroll(root block); animation-range: 25vh 95vh; }
+  @keyframes vhero-fade { to { opacity: 0; } }
+}
+
+/* ---------- order tracking */
+.track { display: flex; flex-direction: column; gap: 32px; max-width: 520px; margin: 40px auto 0; padding: 0 20px; text-align: center; }
+.track-result { display: flex; flex-direction: column; gap: 14px; padding-top: 28px; border-top: 1px solid var(--line); }
+.track-steps { list-style: none; margin: 8px 0; padding: 0; text-align: left; }
+.track-steps li { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 0 0 22px 30px; opacity: .45; }
+.track-steps li::before { content: ''; position: absolute; left: 0; top: 5px; width: 11px; height: 11px; border: 1px solid var(--green); border-radius: 50%; }
+.track-steps li:not(:last-child)::after { content: ''; position: absolute; left: 6px; top: 18px; bottom: 3px; width: 1px; background: var(--line); }
+.track-steps li.on { opacity: 1; }
+.track-steps li.on::before { background: var(--green); }
+.track-steps strong { font-weight: 400; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+
+/* ---------- one row of pieces that slides */
+.slider { position: relative; max-width: 1320px; margin: 0 auto; opacity: 0; transform: translateX(60px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.slider.in { opacity: 1; transform: none; }
+.slider-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.slider-track::-webkit-scrollbar { display: none; }
+.slider-track .card { flex: 0 0 calc((100% - 48px) / 4); scroll-snap-align: start; animation: none; }
+.slider-btn { position: absolute; top: 34%; width: 44px; height: 44px; display: grid; place-items: center; background: rgb(255 255 255 / .92); color: var(--green); border-radius: 50%; box-shadow: 0 6px 18px rgb(0 0 0 / .14); transition: transform .4s var(--ease); }
+.slider-btn:hover { transform: scale(1.08); }
+.slider-btn.prev { left: 8px; }
+.slider-btn.next { right: 8px; }
+@media (max-width: 1100px) { .slider-track .card { flex-basis: calc((100% - 32px) / 3); } }
+@media (max-width: 900px) { .slider-track .card { flex-basis: calc((100% - 16px) / 2); } .slider-btn { display: none; } }

@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [{ settings, products, collections }, lang] = await Promise.all([getLocalSite(), getLang()]);
+  const [{ settings, products, collections, photos }, lang] = await Promise.all([getLocalSite(), getLang()]);
   const business = {
     '@context': 'https://schema.org',
     '@type': 'JewelryStore',
@@ -49,7 +49,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business).replace(/</g, '\\u003c') }} />
         <noscript><style>{'.r-curtain{display:none!important}.reveal,.words i,.card,.rail-card,.sig-card>*,.craft-steps li,.stack-card,.lens,.ring-card,.hero-kicker,.hero-wordmark,.hero-actions,.hero-bar{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;scale:1!important}.sig-models,.craft-media,.editorial-main>div,.viewing figure>div{clip-path:none!important}'}</style></noscript>
-        <UIProvider lang={lang} products={products} collections={collections} settings={settings}>
+        <UIProvider lang={lang} products={products} collections={collections} settings={settings} photos={photos}>
           {settings.announcement && <p className="announce">{settings.announcement}</p>}
           <Header />
           <main>{children}</main>

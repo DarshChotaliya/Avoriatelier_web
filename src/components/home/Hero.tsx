@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useAutoIndex, useInView } from '@/lib/hooks';
-import type { HeroSlide } from '@/lib/types';
+import type { Film, HeroSlide } from '@/lib/types';
 import { Icon, Star } from '../Icons';
 import { SparkleTrail } from '../Motion';
 import { useUI } from '../UIProvider';
@@ -28,7 +28,6 @@ const INTRO_WHITE = '/img/avori/hd-white.png';
 const INTRO_EDGE = '/img/avori/hd-edge.png';
 // Plays inside the letters, then fills the screen and runs to its end.
 // It starts where the face is already in view, which also keeps the opening short.
-const INTRO_VIDEO = '/video/intro-hero.mp4#t=0.5';
 // Only in case the video stalls and never reports its end.
 const FILM_MAX_MS = 16000;
 // How long the logo (star, letters, tagline) stays before the video takes over.
@@ -78,7 +77,7 @@ function Letters({ text }: { text: string }) {
   );
 }
 
-export function Hero({ slides }: { slides: HeroSlide[] }) {
+export function Hero({ slides, film }: { slides: HeroSlide[]; film: Film }) {
   const { settings, t } = useUI();
   const maskId = useId().replace(/:/g, '');
   const [heroRef, inView] = useInView<HTMLElement>();
@@ -277,7 +276,7 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
             <video
               ref={videoRef}
               className="r-curtain-video"
-              src={INTRO_VIDEO}
+              src={`${film.url}#t=${film.start}`}
               muted
               loop={phase !== 'film'}
               onEnded={() => setLeaving(true)}

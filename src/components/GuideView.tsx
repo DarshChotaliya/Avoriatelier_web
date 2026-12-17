@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import type { Guide } from '@/lib/types';
-import { getT } from '@/lib/i18n-server';
+import { getLocalSite, getT } from '@/lib/i18n-server';
 import { Invite, PageIntro } from './Blocks';
 import { Reveal } from './Motion';
 
 export async function GuideView({ guide }: { guide: Guide }) {
   const t = await getT();
+  const { photos } = await getLocalSite();
   return (
     <div className="page">
       <PageIntro eyebrow={t('Guide')} title={guide.title} intro={guide.intro} />
@@ -17,7 +18,7 @@ export async function GuideView({ guide }: { guide: Guide }) {
           ))}
         </div>
       </div>
-      <Invite image="/img/avori/a0.jpg" title={t('Still have a question?')} text={t('See a stone in front of you and ask us anything.')} href="/contact" label={t('Write to us')} />
+      <Invite image={photos.banners.guides.url} title={t('Still have a question?')} text={t('See a stone in front of you and ask us anything.')} href="/contact" label={t('Write to us')} />
     </div>
   );
 }

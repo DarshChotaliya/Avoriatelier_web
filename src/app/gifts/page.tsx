@@ -6,7 +6,7 @@ import { getLocalSite, getT } from '@/lib/i18n-server';
 export const metadata: Metadata = { title: 'Jewellery gifts', description: 'Fine jewellery gifts by budget and by occasion: studs, pendants, rings and bracelets.', alternates: { canonical: '/gifts' } };
 
 export default async function Page() {
-  const [{ pages, products }, t] = await Promise.all([getLocalSite(), getT()]);
+  const [{ pages, products, photos }, t] = await Promise.all([getLocalSite(), getT()]);
   const page = pages.gifts;
   return (
     <div className="page">
@@ -23,7 +23,7 @@ export default async function Page() {
       })}
       <SectionTitle eyebrow={t('By the moment')} title={t('Ideas to start from')} />
       <Columns items={page.moments} />
-      <Invite image="/img/avori/a62.jpg" title={t('Not sure?')} text={t('Tell us who it is for and we will suggest a few pieces.')} href="/contact" label={t('Ask for ideas')} />
+      <Invite image={photos.banners.gifts.url} title={t('Not sure?')} text={t('Tell us who it is for and we will suggest a few pieces.')} href="/contact" label={t('Ask for ideas')} />
     </div>
   );
 }

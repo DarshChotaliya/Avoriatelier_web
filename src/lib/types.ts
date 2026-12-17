@@ -30,12 +30,13 @@ export type HeroSlide = {
   image: Img; focus?: string; focusMobile?: string; zoomMobile?: number; glints?: [number, number][]; pair?: boolean;
 };
 
+export type Film = { url: string; alt: string; start: number };
+
 export type Home = {
+  film: Film;
   hero: HeroSlide[];
-  promises: string[];
   statement: { eyebrow: string; text: string; linkLabel: string };
   signature: { product: string; image: Img; focus?: string }[];
-  editorial: { collection: string; eyebrow: string; title: string; text: string; linkLabel: string; image: Img; productImage: Img };
   light: { eyebrow: string; title: string; lead: string; image: Img; items: { label: string; x: number; y: number; text: string }[] };
   craft: { eyebrow: string; title: string; steps: { title: string; text: string; image: Img }[] };
   categories: { label: string; product: string }[];
@@ -46,7 +47,7 @@ export type Home = {
 
 export type Settings = {
   brandName: string; tagline: string; house: string; email: string; phone: string; address: string; hours: string;
-  instagram: string; announcement: string; previewNote: string;
+  instagram: string; announcement: string; previewNote: string; shopNote: string;
 };
 
 export type Titled = { title: string; text: string };
@@ -65,4 +66,13 @@ export type Pages = {
   collectionNotes: { collection: string; story: string; points: Titled[] }[];
 };
 
-export type Site = { settings: Settings; home: Home; pages: Pages; collections: Collection[]; products: Product[] };
+/** Photos outside the home sections and product pages: menu, page banners and two home blocks. */
+export type Photo = { url: string; alt: string; focus?: string };
+export type Photos = {
+  menu: Record<'rings' | 'earrings' | 'necklaces' | 'bracelets' | 'engagementRings' | 'choosingDiamond' | 'findRingSize' | 'birthday'
+    | 'anniversary' | 'everyDay' | 'ownPiece' | 'bookViewing' | 'howMade' | 'journal' | 'careGuide', Photo>;
+  banners: Record<'shop' | 'atelier' | 'collection' | 'engagement' | 'gifts' | 'questions' | 'ringSize' | 'guides' | 'login', Photo>;
+  home: { modelPhoto: Photo; product: string; leftPhoto: Photo; rightPhoto: Photo };
+};
+
+export type Site = { photos: Photos; settings: Settings; home: Home; pages: Pages; collections: Collection[]; products: Product[] };

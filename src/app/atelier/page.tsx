@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AtelierPage() {
-  const { pages, home } = await getLocalSite();
+  const { pages, home, photos } = await getLocalSite();
   const { atelier } = pages;
   return (
     <div className="page">
@@ -28,7 +28,7 @@ export default async function AtelierPage() {
       <Craft data={home.craft} />
       <SectionTitle eyebrow="What we hold to" title="Three plain promises to ourselves" />
       <Columns items={atelier.values} />
-      <Invite image="/img/avori/a7.jpg" title="Come and see the bench" text="Viewings are by appointment." href="/contact" label="Arrange a visit" />
+      <Invite image={photos.banners.atelier.url} title="Come and see the bench" text="Viewings are by appointment." href="/contact" label="Arrange a visit" />
     </div>
   );
 }
